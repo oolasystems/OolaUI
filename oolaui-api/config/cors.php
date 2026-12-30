@@ -8,5 +8,6 @@ return [
     'allowed_headers' => ['*'],
     'exposed_headers' => [],
     'max_age' => 0,
-    'supports_credentials' => true,
+    // Bearer-token requests do not require browser cookies or credential sharing.
+    'supports_credentials' => false,
 ];

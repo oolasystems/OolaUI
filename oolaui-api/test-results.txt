@@ -1,4 +1,0 @@
-Tests:[39m    [31;1m2 failed[39;22m[90m,[39m[39m [39m[32;1m15 passed[39;22m[90m (48 assertions)[39m
-  [90mDuration:[39m [39m1.59s[39m
-
-

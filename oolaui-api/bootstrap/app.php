@@ -13,8 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Enables cookie/session authentication for first-party React SPA requests.
-        $middleware->statefulApi();
+        // Oola UI uses stateless Sanctum Bearer tokens for API authentication.
+        // Do not enable statefulApi() here; it would apply session/CSRF handling
+        // to local Vite requests and cause 419 responses on API login.
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
