@@ -4,19 +4,24 @@ import { templateService } from '../template-service';
 describe('templateService', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('requests the template collection with search and pagination filters', async () => {
+  it('requests the template collection using the backend search parameter', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
-      json: async () => ({ data: [], meta: { total: 0 } }),
+      json: async () => ({ data: [], meta: { categories: [] } }),
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    await templateService.list({ page: 2, search: 'student portal' });
+    await templateService.list({ search: 'student portal' });
 
     expect(fetchMock).toHaveBeenCalledOnce();
-    expect(String(fetchMock.mock.calls[0][0])).toContain('/api/v1/templates?page=2&search=student+portal');
-    expect(fetchMock.mock.calls[0][1]).toMatchObject({ credentials: 'include' });
+    expect(String(fetchMock.mock.calls[0][0])).toContain('/api/v1/templates?q=student+portal');
+
+    const requestOptions = fetchMock.mock.calls[0][1] as RequestInit;
+    expect(new Headers(requestOptions?.headers).get('Accept')).toBe('application/json');
+    // Oola UI uses Sanctum personal-access tokens via Authorization: Bearer,
+    // not cookie-based session authentication for API requests.
+    expect(requestOptions?.credentials).toBeUndefined();
   });
 
   it('creates a template using the typed payload', async () => {

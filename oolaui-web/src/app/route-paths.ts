@@ -9,5 +9,10 @@ export const ROUTE_PATHS = {
     tokens: '/studio/tokens',
     templates: '/studio/templates',
     pages: '/studio/pages',
+    projects: '/studio/projects',
+    projectCreate: '/studio/projects/create',
+    projectEdit: (projectId: number | string) => `/studio/projects/${projectId}/edit`,
+    projectTemplate: (projectId: number | string) => `/studio/projects/${projectId}/template`,
+    projectDesign: (projectId: number | string) => `/studio/projects/${projectId}/design`,
   },
 } as const;

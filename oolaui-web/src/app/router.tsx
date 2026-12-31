@@ -7,6 +7,9 @@ import PublicInfoPage from '../modules/public/pages/PublicInfoPage';
 import DesignTokensPage from '../modules/studio/pages/design-tokens/DesignTokensPage';
 import TemplatesPage from '../modules/studio/pages/templates/TemplatesPage';
 import PageDesignerPage from '../modules/studio/pages/pages/PageDesignerPage';
+import ProjectsPage from '../modules/studio/pages/projects/ProjectsPage';
+import ProjectWizardPage from '../modules/studio/pages/projects/ProjectWizardPage';
+import TemplateCustomizationPage from '../modules/studio/pages/projects/TemplateCustomizationPage';
 
 export default function AppRoutes() {
   return (
@@ -18,7 +21,12 @@ export default function AppRoutes() {
       <Route path={ROUTE_PATHS.requestDemo} element={<PublicInfoPage kind="demo" />} />
 
       <Route path={ROUTE_PATHS.studio.root} element={<ProtectedStudio />}>
-        <Route index element={<DesignTokensPage />} />
+        <Route index element={<ProjectsPage />} />
+        <Route path="projects" element={<ProjectsPage />} />
+        <Route path="projects/create" element={<ProjectWizardPage />} />
+        <Route path="projects/:projectId/edit" element={<ProjectWizardPage />} />
+        <Route path="projects/:projectId/template" element={<TemplateCustomizationPage />} />
+        <Route path="projects/:projectId/design" element={<PageDesignerPage />} />
         <Route path="tokens" element={<DesignTokensPage />} />
         <Route
           path="design-tokens"

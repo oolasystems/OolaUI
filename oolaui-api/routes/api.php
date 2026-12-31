@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\DesignTokenController;
 use App\Http\Controllers\Api\V1\PageController;
+use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\PublicEnquiryController;
 use App\Http\Controllers\Api\V1\TemplateController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,7 @@ Route::prefix('v1')->group(function (): void {
             Route::post('/logout', [AuthController::class, 'logout']);
         });
 
+        Route::apiResource('projects', ProjectController::class)->except(['create','edit']);
         Route::apiResource('pages', PageController::class)->except(['create','edit']);
         Route::apiResource('templates', TemplateController::class)->except(['create','edit']);
         Route::post('/templates/{template}/duplicate', [TemplateController::class, 'duplicate']);

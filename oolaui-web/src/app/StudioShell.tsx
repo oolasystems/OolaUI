@@ -16,6 +16,7 @@ export default function StudioShell() {
       <header className="studio-topbar">
         <Brand studio />
         <nav aria-label="Studio navigation">
+          <a href={ROUTE_PATHS.studio.projects}>Projects</a>
           <a href={ROUTE_PATHS.studio.pages}>Page Designer</a>
           <a href={ROUTE_PATHS.studio.templates}>Templates</a>
           <a href={ROUTE_PATHS.studio.tokens}>Design tokens</a>
