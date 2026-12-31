@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Brand } from '../../../components/Brand';
+import { PasswordInput } from '../../../components/PasswordInput';
 import { useAuth } from '../contexts/useAuth';
 import { ApiError } from '../../../shared/services/api-service';
 import { ROUTE_PATHS } from '../../../app/route-paths';
@@ -71,14 +72,12 @@ export default function LoginPage() {
             disabled={isSubmitting}
           />
 
-          <label htmlFor="login-password">Password</label>
-          <input
+          <PasswordInput
             id="login-password"
-            type="password"
+            label="Password"
             autoComplete="current-password"
-            required
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={setPassword}
             disabled={isSubmitting}
           />
 

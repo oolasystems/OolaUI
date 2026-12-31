@@ -1,1 +1,93 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #20c9b080;outline-offset:2px}h1,h2,h3,p{margin-top:0}.muted{color:var(--muted)}.small{font-size:11px}.divider{height:1px;background:var(--line);margin:16px 0}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid #cbd6e2;border-radius:6px;background:#fff;color:#26374f;font-size:12px;font-weight:750;transition:background .16s,border-color .16s,transform .16s}.btn:hover,.button:hover{border-color:#20c9b0;transform:translateY(-1px)}.btn-primary,.button-primary{background:var(--teal);border-color:var(--teal);color:#082d2a}.btn-dark{background:var(--navy);border-color:var(--navy);color:#fff}.btn-danger{color:var(--danger);border-color:#f1c7c4}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.field{display:grid;gap:5px;min-width:0}.field>span,.field>label{font-size:11px;font-weight:750;color:#47566b}.field input,.field select,.field textarea,input,select,textarea{width:100%;min-height:39px;border:1px solid #ccd6e2;border-radius:5px;padding:8px 10px;background:#fff;color:var(--ink);font-size:12px}.field textarea,textarea{min-height:72px;resize:vertical}.stack{display:grid;gap:10px}.form-row,.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:22px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:1.5px;color:#0b9987;text-transform:uppercase}.page-head h1{font-size:29px;line-height:1.2;margin:5px 0 7px;color:var(--navy);letter-spacing:-.8px}.lead{color:var(--muted);max-width:780px;margin:0;line-height:1.7}.panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px;box-shadow:var(--shadow)}.panel h2{font-size:15px;margin:0 0 8px;color:var(--navy)}.panel h3{font-size:12px;margin:17px 0 9px;color:#46566e}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:800;background:#edf2f7;color:#526176}.pill-success{background:#e8f7f2;color:#16735e}.pill.primitive{background:#eaf2ff;color:#285ca2}.pill.semantic{background:#e8f7f2;color:#16735e}.pill.component{background:#fff2e1;color:#97601b}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;padding:10px 9px;background:#f0f4f8;color:#526176;font-size:10px;white-space:nowrap}td{padding:10px 9px;border-top:1px solid #edf0f4;vertical-align:middle}tbody tr:nth-child(even){background:#fff9fa}code{font-size:10px;background:#f1f4f7;padding:3px 5px;border-radius:4px;color:#34445b}.swatch{display:inline-block;width:15px;height:15px;border:1px solid #ccd4de;border-radius:4px;vertical-align:middle;margin-right:6px}.form-notice{margin:12px 0 0;padding:10px 12px;background:#eaf8f1;color:#126343;border-radius:6px;font-size:12px}
+
+/* Shared application primitives: use Appearance tokens without overriding IDE-specific surfaces. */
+:root {
+  --app-bg: var(--background, #f4f8fa);
+  --app-surface: var(--surface, #ffffff);
+  --app-surface-secondary: var(--surface-secondary, #edf4f6);
+  --app-text: var(--text-primary, #18243b);
+  --app-text-secondary: var(--text-secondary, #526176);
+  --app-border: var(--border, #dfe6ee);
+}
+body { color: var(--app-text); background: var(--app-bg); }
+.btn, .button { background: var(--app-surface); color: var(--app-text); border-color: var(--app-border); }
+.btn-primary, .button-primary { background: var(--primary, var(--teal)); border-color: var(--primary, var(--teal)); color: var(--primary-foreground, #082d2a); }
+.field > span, .field > label { color: var(--app-text-secondary); }
+.field input, .field select, .field textarea { background: var(--app-surface); color: var(--app-text); border-color: var(--app-border); }
+.panel { background: var(--app-surface); border-color: var(--app-border); color: var(--app-text); }
+.panel h2, .panel h3 { color: var(--app-text); }
+.page-head h1 { color: var(--app-text); }
+th { background: var(--app-surface-secondary); color: var(--app-text-secondary); }
+td { border-color: var(--app-border); }
+tbody tr:nth-child(even) { background: var(--app-surface-secondary); }
+code, .pill { background: var(--app-surface-secondary); color: var(--app-text-secondary); }
+.form-notice { background: var(--surface-accent); color: var(--text-accent); }
+
+/* Keep the designer's own palette scoped to its workspace. */
+.page-designer-ide { color: var(--text-primary); }
+.page-designer-ide .ide-commandbar { background: var(--ide-panel); border-color: var(--ide-border); color: var(--ide-text); }
+.page-designer-ide .ide-commandbar button { color: var(--ide-text); }
+.page-designer-ide .ide-commandbar button:hover,
+.page-designer-ide .ide-commandbar button.active { border-color: var(--ide-border); background: var(--ide-panel-2); color: var(--ide-accent); }
+.page-designer-ide .ide-commandbar-separator { background: var(--ide-border); }
+.page-designer-ide .ide-canvas-workspace { background: var(--ide-bg); }
+.page-designer-ide .ide-canvas-caption { color: var(--ide-muted); }
+.page-designer-ide .ide-canvas-stage { background: var(--ide-bg); }
+.page-designer-ide .ide-canvas-stage.with-grid {
+  background-color: var(--ide-bg);
+  background-image: linear-gradient(color-mix(in srgb, var(--ide-border) 55%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ide-border) 55%, transparent) 1px, transparent 1px);
+}
+
+/* Light appearance is intentionally limited to the IDE chrome; the artboard remains a white design surface. */
+:root[data-theme="light"] .page-designer-ide {
+  --ide-bg: #edf2f7;
+  --ide-panel: #ffffff;
+  --ide-panel-2: #f1f5f9;
+  --ide-border: #d5dee8;
+  --ide-text: #1d2b42;
+  --ide-muted: #617187;
+  --ide-accent: var(--brand-teal, #0b9f91);
+}
+:root[data-theme="light"] .page-designer-ide .ide-toolbar,
+:root[data-theme="light"] .page-designer-ide .ide-subtoolbar,
+:root[data-theme="light"] .page-designer-ide .ide-statusbar { background: var(--ide-panel); color: var(--ide-text); border-color: var(--ide-border); }
+:root[data-theme="light"] .page-designer-ide .ide-brand b,
+:root[data-theme="light"] .page-designer-ide .ide-menu button,
+:root[data-theme="light"] .page-designer-ide .ide-page-title,
+:root[data-theme="light"] .page-designer-ide .ide-zoom,
+:root[data-theme="light"] .page-designer-ide .ide-statusbar { color: var(--ide-text); }
+:root[data-theme="light"] .page-designer-ide .ide-brand small,
+:root[data-theme="light"] .page-designer-ide .ide-toolbar-caption { color: var(--ide-muted); }
+:root[data-theme="light"] .page-designer-ide .ide-icon-button,
+:root[data-theme="light"] .page-designer-ide .ide-preview-button { background: var(--ide-panel-2); color: var(--ide-text); border-color: var(--ide-border); }
+:root[data-theme="light"] .page-designer-ide .ide-page-title input,
+:root[data-theme="light"] .page-designer-ide .ide-search,
+:root[data-theme="light"] .page-designer-ide .ide-property-field input,
+:root[data-theme="light"] .page-designer-ide .ide-property-field textarea,
+:root[data-theme="light"] .page-designer-ide .ide-property-field select { background: #fff; color: #1d2b42; border-color: var(--ide-border); }
+:root[data-theme="light"] .page-designer-ide .ide-tool { background: #f8fafc; color: #1d2b42; border-color: var(--ide-border); }
+:root[data-theme="light"] .page-designer-ide .ide-tool > span,
+:root[data-theme="light"] .page-designer-ide .ide-panel-heading > button { color: var(--ide-muted); }
+
+/* Existing setup/template pages: theme the application chrome, not the miniature app previews. */
+.studio-app:not(.studio-app-designer) { background: var(--app-bg); color: var(--app-text); }
+.studio-app:not(.studio-app-designer) .studio-shell { color: var(--app-text); }
+.studio-app:not(.studio-app-designer) .studio-shell > .panel,
+.studio-app:not(.studio-app-designer) .studio-shell .stat,
+.studio-app:not(.studio-app-designer) .studio-shell .template-card,
+.studio-app:not(.studio-app-designer) .studio-shell .token-sidebar,
+.studio-app:not(.studio-app-designer) .studio-shell .token-main > .panel,
+.studio-app:not(.studio-app-designer) .studio-shell .builder { background: var(--app-surface); border-color: var(--app-border); color: var(--app-text); }
+.studio-app:not(.studio-app-designer) .studio-shell h1,
+.studio-app:not(.studio-app-designer) .studio-shell h2,
+.studio-app:not(.studio-app-designer) .studio-shell h3 { color: var(--app-text); }
+.studio-app:not(.studio-app-designer) .studio-shell p,
+.studio-app:not(.studio-app-designer) .studio-shell small,
+.studio-app:not(.studio-app-designer) .studio-shell .lead { color: var(--app-text-secondary); }
+.studio-app:not(.studio-app-designer) .studio-shell input,
+.studio-app:not(.studio-app-designer) .studio-shell select,
+.studio-app:not(.studio-app-designer) .studio-shell textarea { background: var(--app-surface); color: var(--app-text); border-color: var(--app-border); }
+.studio-app:not(.studio-app-designer) .studio-shell .tab,
+.studio-app:not(.studio-app-designer) .studio-shell .region-option,
+.studio-app:not(.studio-app-designer) .studio-shell .layout-preview { background: var(--app-surface-secondary); color: var(--app-text); border-color: var(--app-border); }
+.studio-app:not(.studio-app-designer) .studio-shell .tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }

@@ -94,20 +94,22 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.classList.toggle("dark", dark);
     root.style.colorScheme = resolvedTheme;
 
-    const background = dark ? "#081A2E" : "#F4F8FA";
-    const surface = dark ? "#0C2136" : "#FFFFFF";
-    const secondary = dark ? "#11304A" : "#EDF4F6";
-    const tertiary = dark ? "#17354F" : "#E1EAEE";
+    // Keep workspace surfaces neutral. Accent colour is reserved for active states,
+    // focus rings and primary actions rather than tinting entire pages.
+    const background = dark ? "#081A2E" : "#F4F6F8";
+    const surface = dark ? "#102338" : "#FFFFFF";
+    const secondary = dark ? "#172D43" : "#F1F4F7";
+    const tertiary = dark ? "#20394F" : "#E8EDF2";
     const accentText = readableAccent(accentColor, dark);
 
     root.style.setProperty("--brand-teal", accentColor);
     root.style.setProperty("--brand-teal-hover", `color-mix(in srgb, ${accentColor} 82%, white)`);
     root.style.setProperty("--brand-teal-light", `color-mix(in srgb, ${accentColor} 15%, transparent)`);
-    root.style.setProperty("--background", `color-mix(in srgb, ${accentColor} ${dark ? 22 : 14}%, ${background})`);
-    root.style.setProperty("--workspace-background", `color-mix(in srgb, ${accentColor} ${dark ? 22 : 14}%, ${background})`);
-    root.style.setProperty("--surface", `color-mix(in srgb, ${accentColor} ${dark ? 10 : 5}%, ${surface})`);
-    root.style.setProperty("--surface-secondary", `color-mix(in srgb, ${accentColor} ${dark ? 15 : 10}%, ${secondary})`);
-    root.style.setProperty("--surface-tertiary", `color-mix(in srgb, ${accentColor} ${dark ? 19 : 14}%, ${tertiary})`);
+    root.style.setProperty("--background", background);
+    root.style.setProperty("--workspace-background", background);
+    root.style.setProperty("--surface", surface);
+    root.style.setProperty("--surface-secondary", secondary);
+    root.style.setProperty("--surface-tertiary", tertiary);
     root.style.setProperty("--text-primary", dark ? "#E8EEF7" : "#18243B");
     root.style.setProperty("--ink", dark ? "#E8EEF7" : "#18243B");
     root.style.setProperty("--muted", dark ? "#91A1B7" : "#66758A");
@@ -141,6 +143,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.style.setProperty("--studio-text", dark ? "#E8EEF7" : "#18243B");
     root.style.setProperty("--studio-muted", dark ? "#A4B3C7" : "#66758A");
     root.style.setProperty("--studio-border", dark ? "#2B4058" : "#DFE6EE");
+    root.style.setProperty("--danger", dark ? "#FF8B83" : "#B42318");
+    root.style.setProperty("--success", dark ? "#55D6A6" : "#13734F");
   }, [resolvedTheme, accentPalette, accentColor]);
 
   useEffect(() => {

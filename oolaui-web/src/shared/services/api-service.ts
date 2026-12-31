@@ -1,7 +1,7 @@
 import { authToken } from '../lib/auth-token';
 
 // Shared HTTP client for the Laravel API. All feature services use this client.
-const API_BASE_URL = (
+export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ?? 'https://oolaui-api.oolasystems.com'
 ).replace(/\/$/, '');
 

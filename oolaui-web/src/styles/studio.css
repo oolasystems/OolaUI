@@ -402,3 +402,452 @@ html[data-theme="dark"] .studio-shell .layout-preview{background:var(--surface-s
   margin-left: 8px;
   margin-right: 0;
 }
+
+
+/* Theme consistency: Page Designer, code view, toolbox and shell customizer.
+   All workspace chrome now follows the active Studio appearance preference. */
+.studio-app-designer .page-designer-ide .ide-toolbar,
+.studio-app-designer .page-designer-ide .ide-subtoolbar,
+.studio-app-designer .page-designer-ide .ide-toolbox-panel,
+.studio-app-designer .page-designer-ide .ide-inspector-panel,
+.studio-app-designer .page-designer-ide .ide-statusbar {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-toolbar,
+.studio-app-designer .page-designer-ide .ide-subtoolbar {
+  border-bottom: 1px solid var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-toolbar .brand-copy strong,
+.studio-app-designer .page-designer-ide .ide-toolbar .brand-copy small,
+.studio-app-designer .page-designer-ide .ide-page-title,
+.studio-app-designer .page-designer-ide .ide-toolbar-caption,
+.studio-app-designer .page-designer-ide .ide-zoom,
+.studio-app-designer .page-designer-ide .ide-zoom button,
+.studio-app-designer .page-designer-ide .ide-statusbar,
+.studio-app-designer .page-designer-ide .ide-statusbar span {
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-page-title input,
+.studio-app-designer .page-designer-ide .ide-search,
+.studio-app-designer .page-designer-ide .ide-search input,
+.studio-app-designer .page-designer-ide .ide-property-field input:not([type=color]),
+.studio-app-designer .page-designer-ide .ide-property-field select,
+.studio-app-designer .page-designer-ide .ide-property-field textarea,
+.studio-app-designer .page-designer-ide .ide-property-field input[type=color] {
+  background: var(--studio-background) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-panel-heading,
+.studio-app-designer .page-designer-ide .ide-tool-categories,
+.studio-app-designer .page-designer-ide .ide-inspector-tabs,
+.studio-app-designer .page-designer-ide .ide-property-section,
+.studio-app-designer .page-designer-ide .ide-panel-foot {
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-panel-heading b,
+.studio-app-designer .page-designer-ide .ide-property-section summary,
+.studio-app-designer .page-designer-ide .ide-selected-heading b,
+.studio-app-designer .page-designer-ide .ide-no-selection b {
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-panel-heading small,
+.studio-app-designer .page-designer-ide .ide-property-field,
+.studio-app-designer .page-designer-ide .ide-property-field > span,
+.studio-app-designer .page-designer-ide .ide-selected-heading small,
+.studio-app-designer .page-designer-ide .ide-no-selection,
+.studio-app-designer .page-designer-ide .ide-no-selection small,
+.studio-app-designer .page-designer-ide .ide-muted,
+.studio-app-designer .page-designer-ide .ide-panel-foot {
+  color: var(--studio-muted) !important;
+}
+.studio-app-designer .page-designer-ide .ide-tool-categories button,
+.studio-app-designer .page-designer-ide .ide-inspector-tabs button,
+.studio-app-designer .page-designer-ide .ide-tree-item,
+.studio-app-designer .page-designer-ide .ide-check,
+.studio-app-designer .page-designer-ide .ide-panel-heading > button {
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-tool-categories button.active,
+.studio-app-designer .page-designer-ide .ide-inspector-tabs button.active,
+.studio-app-designer .page-designer-ide .ide-tree-item.active {
+  background: var(--surface-secondary) !important;
+  color: var(--text-accent) !important;
+  border-color: var(--brand-teal) !important;
+}
+.studio-app-designer .page-designer-ide .ide-tool {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-tool > span,
+.studio-app-designer .page-designer-ide .ide-tool small {
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-tool:hover {
+  background: var(--surface-tertiary) !important;
+  border-color: var(--brand-teal) !important;
+}
+.studio-app-designer .page-designer-ide .ide-tree-item:hover,
+.studio-app-designer .page-designer-ide .ide-property-actions button {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-canvas-workspace {
+  background: var(--surface-secondary) !important;
+}
+.studio-app-designer .page-designer-ide .ide-canvas-caption {
+  background: var(--surface-tertiary) !important;
+  color: var(--studio-text) !important;
+  border-bottom: 1px solid var(--studio-border);
+}
+.studio-app-designer .page-designer-ide .ide-canvas-stage {
+  background-color: var(--workspace-background) !important;
+}
+.studio-app-designer .page-designer-ide .ide-canvas-stage.with-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--studio-muted) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--studio-muted) 18%, transparent) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+}
+.studio-app-designer .page-designer-ide .ide-artboard {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-artboard-region,
+.studio-app-designer .page-designer-ide .ide-artboard-sidebar {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-artboard-content {
+  color: var(--studio-text) !important;
+  border-color: var(--border-strong) !important;
+}
+.studio-app-designer .page-designer-ide .ide-empty-state,
+.studio-app-designer .page-designer-ide .ide-empty-state b,
+.studio-app-designer .page-designer-ide .ide-empty-state small {
+  color: var(--studio-muted) !important;
+}
+.studio-app-designer .page-designer-ide .ide-empty-state > span {
+  color: var(--text-accent) !important;
+  border-color: var(--border-strong) !important;
+}
+.studio-app-designer .page-designer-ide .ide-code-workspace {
+  background: var(--studio-background) !important;
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-code-workspace > header {
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-code-workspace > header b {
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-code-workspace > header small {
+  color: var(--studio-muted) !important;
+}
+.studio-app-designer .page-designer-ide .ide-code-workspace pre {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-commandbar {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-commandbar button {
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-commandbar button:hover,
+.studio-app-designer .page-designer-ide .ide-commandbar button.active {
+  background: var(--surface-secondary) !important;
+  color: var(--text-accent) !important;
+  border-color: var(--brand-teal) !important;
+}
+.studio-app-designer .page-designer-ide .ide-header-icon,
+.studio-app-designer .page-designer-ide .ide-account-trigger {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-account-avatar {
+  color: var(--primary-foreground) !important;
+}
+
+/* Application Shell customization preview uses the same live theme tokens. */
+.shell-customizer .shell-template-choice,
+.shell-customizer .shell-live-preview,
+.shell-customizer .shell-preview-right {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.shell-customizer .shell-template-choice.selected {
+  background: var(--surface-secondary) !important;
+  border-color: var(--brand-teal) !important;
+}
+.shell-customizer .shell-thumbnail,
+.shell-customizer .shell-preview-header,
+.shell-customizer .shell-preview-footer,
+.shell-customizer .shell-preview-content,
+.shell-customizer .shell-preview-placeholder,
+.shell-customizer .shell-preview-right i {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.shell-customizer .shell-preview-header b,
+.shell-customizer .shell-preview-placeholder strong {
+  color: var(--text-accent) !important;
+}
+.shell-customizer .shell-preview-sidebar {
+  background: var(--navy-2) !important;
+  color: #fff !important;
+}
+.shell-customizer .shell-preview-sidebar b {
+  color: var(--brand-teal) !important;
+}
+.shell-customizer .shell-preview-content > small,
+.shell-customizer .shell-preview-placeholder span,
+.shell-customizer .shell-preview-footer,
+.shell-customizer .shell-template-choice small {
+  color: var(--studio-muted) !important;
+}
+.shell-customizer .shell-settings h3,
+.shell-customizer .shell-toggle,
+.shell-customizer .shell-settings-note {
+  color: var(--studio-text) !important;
+}
+.shell-customizer .shell-settings-note {
+  background: var(--surface-secondary) !important;
+  border: 1px solid var(--studio-border);
+}
+
+
+/* ---------------------------------------------------------------
+   Unified appearance across Studio pages and application previews.
+   Light and dark themes share the same semantic tokens; accent is
+   used only for emphasis, not as a page-wide background wash.
+---------------------------------------------------------------- */
+.studio-app,
+.studio-shell {
+  background: var(--studio-background) !important;
+  color: var(--studio-text) !important;
+}
+.studio-topbar {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-bottom: 1px solid var(--studio-border) !important;
+}
+.studio-topbar .brand-copy strong,
+.studio-topbar .brand-copy small,
+.studio-topbar .studio-product-label,
+.studio-topbar nav {
+  color: var(--studio-text) !important;
+}
+.studio-topbar nav a { color: var(--studio-muted) !important; }
+.studio-topbar nav a.active,
+.studio-topbar nav a:hover { color: var(--text-accent) !important; }
+.studio-topbar .studio-header-icon,
+.studio-topbar .studio-user-tools button,
+.studio-topbar .studio-user-trigger {
+  color: var(--studio-text) !important;
+}
+.studio-side-navigation {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-right-color: var(--studio-border) !important;
+}
+.studio-side-navigation a {
+  color: var(--studio-text) !important;
+}
+.studio-side-navigation a:first-child,
+.studio-side-navigation a.active {
+  background: var(--surface-secondary) !important;
+  color: var(--text-accent) !important;
+}
+.studio-side-navigation a:hover {
+  background: var(--surface-tertiary) !important;
+  color: var(--text-accent) !important;
+}
+
+/* Project list, wizard and template-customization pages. */
+.studio-shell .page-head,
+.studio-shell .planner-heading,
+.studio-shell .shell-customizer,
+.studio-shell .project-wizard,
+.studio-shell .project-wizard-page,
+.studio-shell .template-customization-page,
+.studio-shell .projects-page {
+  color: var(--studio-text);
+}
+.studio-shell .page-head h1,
+.studio-shell .page-head h2,
+.studio-shell .planner-heading h1,
+.studio-shell .wizard-card h2,
+.studio-shell .wizard-card h3,
+.studio-shell .shell-customizer h1,
+.studio-shell .shell-customizer h2,
+.studio-shell .shell-customizer h3,
+.studio-shell .shell-settings h2,
+.studio-shell .shell-settings h3,
+.studio-shell .project-card h2,
+.studio-shell .project-card h3 {
+  color: var(--studio-text) !important;
+}
+.studio-shell .page-head p,
+.studio-shell .planner-heading p,
+.studio-shell .wizard-card p,
+.studio-shell .shell-customizer p,
+.studio-shell .shell-template-choice small,
+.studio-shell .shell-settings-note,
+.studio-shell .project-card p {
+  color: var(--studio-muted) !important;
+}
+.studio-shell .wizard-card,
+.studio-shell .project-card,
+.studio-shell .shell-customizer .shell-template-choice,
+.studio-shell .shell-customizer .shell-live-preview,
+.studio-shell .shell-customizer .shell-settings,
+.studio-shell .shell-customizer .shell-preview-right,
+.studio-shell .shell-customizer .shell-preview-frame {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-shell .wizard-step,
+.studio-shell .planner-step,
+.studio-shell .step-card,
+.studio-shell .shell-customizer .shell-thumbnail,
+.studio-shell .shell-customizer .shell-preview-header,
+.studio-shell .shell-customizer .shell-preview-footer,
+.studio-shell .shell-customizer .shell-preview-content,
+.studio-shell .shell-customizer .shell-preview-placeholder {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-shell .wizard-step.active,
+.studio-shell .planner-step.active,
+.studio-shell .step-card.active,
+.studio-shell .shell-template-choice.selected {
+  background: color-mix(in srgb, var(--brand-teal) 9%, var(--studio-surface)) !important;
+  color: var(--text-accent) !important;
+  border-color: var(--brand-teal) !important;
+}
+.studio-shell .shell-customizer .shell-preview-sidebar {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-shell .shell-customizer .shell-preview-sidebar b,
+.studio-shell .shell-customizer .shell-preview-header b,
+.studio-shell .shell-customizer .shell-preview-placeholder strong {
+  color: var(--text-accent) !important;
+}
+.studio-shell .shell-customizer input,
+.studio-shell .shell-customizer select,
+.studio-shell .shell-customizer textarea,
+.studio-shell .wizard-card input,
+.studio-shell .wizard-card select,
+.studio-shell .wizard-card textarea {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-shell .shell-customizer label,
+.studio-shell .wizard-card label,
+.studio-shell .wizard-card legend {
+  color: var(--studio-text) !important;
+}
+
+/* Application Shell Library catalogue. */
+.shell-admin-page { color: var(--studio-text) !important; }
+.shell-admin-page .shell-admin-breadcrumb,
+.shell-admin-page .shell-admin-heading p,
+.shell-admin-page .shell-admin-footnote { color: var(--studio-muted) !important; }
+.shell-admin-page .shell-admin-heading h1,
+.shell-admin-page h2,
+.shell-admin-page h3 { color: var(--studio-text) !important; }
+.shell-admin-page .shell-admin-card,
+.shell-admin-page .shell-admin-detail,
+.shell-admin-page .shell-admin-filters input,
+.shell-admin-page .shell-admin-filters select,
+.shell-admin-page .shell-variants button {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.shell-admin-page .shell-admin-card.selected,
+.shell-admin-page .shell-admin-card:hover,
+.shell-admin-page .shell-variants button.active {
+  background: var(--surface-secondary) !important;
+  border-color: var(--brand-teal) !important;
+}
+.shell-admin-page .shell-admin-card p,
+.shell-admin-page .shell-admin-detail p { color: var(--studio-muted) !important; }
+
+/* Page Designer: no permanently dark toolbar/toolbox in Light mode. */
+.studio-app-designer .page-designer-ide .ide-toolbar,
+.studio-app-designer .page-designer-ide .ide-subtoolbar,
+.studio-app-designer .page-designer-ide .ide-toolbox-panel,
+.studio-app-designer .page-designer-ide .ide-inspector-panel,
+.studio-app-designer .page-designer-ide .ide-statusbar,
+.studio-app-designer .page-designer-ide .ide-commandbar {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-toolbar *,
+.studio-app-designer .page-designer-ide .ide-subtoolbar *,
+.studio-app-designer .page-designer-ide .ide-toolbox-panel *,
+.studio-app-designer .page-designer-ide .ide-statusbar * {
+  color: inherit;
+}
+.studio-app-designer .page-designer-ide .ide-toolbar .brand-copy strong,
+.studio-app-designer .page-designer-ide .ide-toolbar .brand-copy small {
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-tool,
+.studio-app-designer .page-designer-ide .ide-tool-categories button,
+.studio-app-designer .page-designer-ide .ide-inspector-tabs button,
+.studio-app-designer .page-designer-ide .ide-tree-item {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-tool:hover,
+.studio-app-designer .page-designer-ide .ide-tool-categories button.active,
+.studio-app-designer .page-designer-ide .ide-inspector-tabs button.active,
+.studio-app-designer .page-designer-ide .ide-tree-item.active {
+  background: color-mix(in srgb, var(--brand-teal) 12%, var(--studio-surface)) !important;
+  color: var(--text-accent) !important;
+  border-color: var(--brand-teal) !important;
+}
+.studio-app-designer .page-designer-ide .ide-code-workspace {
+  background: var(--studio-background) !important;
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-code-workspace pre {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-border) !important;
+}
+.studio-app-designer .page-designer-ide .ide-canvas-stage {
+  background: var(--workspace-background) !important;
+}
+.studio-app-designer .page-designer-ide .ide-artboard,
+.studio-app-designer .page-designer-ide .ide-artboard-content {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+}
+.studio-app-designer .page-designer-ide .ide-artboard-region,
+.studio-app-designer .page-designer-ide .ide-artboard-sidebar {
+  background: var(--surface-secondary) !important;
+  color: var(--studio-text) !important;
+}

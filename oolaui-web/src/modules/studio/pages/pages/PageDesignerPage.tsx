@@ -8,7 +8,6 @@ import {
 } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Brand } from "../../../../components/Brand";
-import { StudioIcon } from "../../../../components/StudioIcon";
 import { StudioUserTools } from "../../../../components/StudioUserTools";
 import { useAuth } from "../../../identity/contexts/useAuth";
 import { ROUTE_PATHS } from "../../../../app/route-paths";
