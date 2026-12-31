@@ -24,7 +24,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = authToken.get();
   if (token) headers.set('Authorization', `Bearer ${token}`);
 
-  if (init.body && !headers.has('Content-Type')) {
+  if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
 
@@ -61,12 +61,17 @@ export const api = {
     request<T>(path, { method: 'PATCH', body: JSON.stringify(body ?? {}) }),
   delete: <T>(path: string): Promise<T> =>
     request<T>(path, { method: 'DELETE' }),
+  upload: <T>(path: string, body: FormData): Promise<T> =>
+    request<T>(path, { method: 'POST', body }),
 };
 
 export const endpoints = {
   login: '/api/v1/auth/login',
   logout: '/api/v1/auth/logout',
   me: '/api/v1/auth/me',
+  profile: '/api/v1/auth/profile',
+  password: '/api/v1/auth/password',
+  profilePhoto: '/api/v1/auth/profile/photo',
   templates: '/api/v1/templates',
   pages: '/api/v1/pages',
   tokenSets: '/api/v1/design-token-sets',

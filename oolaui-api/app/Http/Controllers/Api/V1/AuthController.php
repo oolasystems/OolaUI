@@ -7,6 +7,8 @@ use App\Models\Identity\IdentityUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -63,6 +65,97 @@ class AuthController extends Controller
             'data' => [
                 'user' => $request->user(),
             ],
+        ]);
+    }
+
+
+    /**
+     * Update the authenticated user's basic profile details.
+     */
+    public function updateProfile(Request $request): JsonResponse
+    {
+        /** @var IdentityUser $user */
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:identity_users,email,'.$user->getKey()],
+        ]);
+
+        $user->fill($validated);
+        $user->save();
+
+        return response()->json([
+            'message' => 'Profile updated successfully.',
+            'data' => ['user' => $user->fresh()],
+        ]);
+    }
+
+    /**
+     * Change the authenticated user's password.
+     */
+    public function updatePassword(Request $request): JsonResponse
+    {
+        /** @var IdentityUser $user */
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'current_password' => ['required', 'string', 'current_password'],
+            'password' => ['required', 'string', Password::min(8), 'confirmed'],
+        ]);
+
+        $user->forceFill([
+            'password' => $validated['password'],
+        ])->save();
+
+        return response()->json([
+            'message' => 'Password changed successfully.',
+        ]);
+    }
+
+    /**
+     * Store or replace the authenticated user's profile photo.
+     */
+    public function updateProfilePhoto(Request $request): JsonResponse
+    {
+        /** @var IdentityUser $user */
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ]);
+
+        $oldPath = $user->avatar_path;
+        $path = $validated['photo']->store('profile-photos/'.$user->getKey(), 'public');
+
+        $user->forceFill(['avatar_path' => $path])->save();
+
+        if ($oldPath && $oldPath !== $path) {
+            Storage::disk('public')->delete($oldPath);
+        }
+
+        return response()->json([
+            'message' => 'Profile photo updated successfully.',
+            'data' => ['user' => $user->fresh()],
+        ]);
+    }
+
+    /**
+     * Remove the authenticated user's profile photo.
+     */
+    public function removeProfilePhoto(Request $request): JsonResponse
+    {
+        /** @var IdentityUser $user */
+        $user = $request->user();
+
+        if ($user->avatar_path) {
+            Storage::disk('public')->delete($user->avatar_path);
+            $user->forceFill(['avatar_path' => null])->save();
+        }
+
+        return response()->json([
+            'message' => 'Profile photo removed successfully.',
+            'data' => ['user' => $user->fresh()],
         ]);
     }
 

@@ -56,7 +56,7 @@ export default function ProjectsPage() {
 
         <Link
           className="btn btn-primary"
-          to={ROUTE_PATHS.studio.projectCreate}
+          to={ROUTE_PATHS.studio.planner}
         >
           ＋ Create new project
         </Link>
@@ -82,7 +82,7 @@ export default function ProjectsPage() {
           </p>
           <Link
             className="btn btn-primary"
-            to={ROUTE_PATHS.studio.projectCreate}
+            to={ROUTE_PATHS.studio.planner}
           >
             Create your first project
           </Link>

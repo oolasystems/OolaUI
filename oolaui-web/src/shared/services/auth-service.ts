@@ -40,6 +40,31 @@ export const authService = {
     return user;
   },
 
+  async updateProfile(input: { name: string; email: string }): Promise<User> {
+    const response = await api.put<{ data: { user: User } }>(endpoints.profile, input);
+    return response.data.user;
+  },
+
+  async updatePassword(input: {
+    current_password: string;
+    password: string;
+    password_confirmation: string;
+  }): Promise<void> {
+    await api.put<void>(endpoints.password, input);
+  },
+
+  async updateProfilePhoto(file: File): Promise<User> {
+    const body = new FormData();
+    body.append('photo', file);
+    const response = await api.upload<{ data: { user: User } }>(endpoints.profilePhoto, body);
+    return response.data.user;
+  },
+
+  async removeProfilePhoto(): Promise<User> {
+    const response = await api.delete<{ data: { user: User } }>(endpoints.profilePhoto);
+    return response.data.user;
+  },
+
   async logout(): Promise<void> {
     try {
       await api.post<void>(endpoints.logout);

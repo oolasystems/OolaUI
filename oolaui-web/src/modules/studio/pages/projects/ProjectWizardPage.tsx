@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ROUTE_PATHS } from '../../../../app/route-paths';
 import { projectService } from '../../../../shared/services/project-service';
 import type { CreateProjectInput, Project, ProjectType } from '../../../../shared/types/project';
@@ -17,16 +17,18 @@ type ShellRegion = keyof typeof regionLabels;
 
 export default function ProjectWizardPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const plannerState = location.state as { description?: string; name?: string; projectType?: ProjectType; language?: string; framework?: string; stack?: string[] } | null;
   const { projectId } = useParams();
   const isEditing = Boolean(projectId);
   const [loadingProject, setLoadingProject] = useState(isEditing);
   const [step, setStep] = useState(1);
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [projectType, setProjectType] = useState<ProjectType>('web');
-  const [language, setLanguage] = useState('TypeScript');
-  const [framework, setFramework] = useState('React + Vite');
-  const [stack, setStack] = useState(['React + Vite', 'TypeScript', 'Oola UI']);
+  const [name, setName] = useState(plannerState?.name ?? '');
+  const [description, setDescription] = useState(plannerState?.description ?? '');
+  const [projectType, setProjectType] = useState<ProjectType>(plannerState?.projectType ?? 'web');
+  const [language, setLanguage] = useState(plannerState?.language ?? 'TypeScript');
+  const [framework, setFramework] = useState(plannerState?.framework ?? 'React + Vite');
+  const [stack, setStack] = useState(plannerState?.stack ?? ['React + Vite', 'TypeScript', 'Oola UI']);
   const [template, setTemplate] = useState('left');
   const [shellLayout, setShellLayout] = useState<NonNullable<Project['shell_layout']>>({ regions: templates[0].regions });
   const [sidebarMode, setSidebarMode] = useState('expanded');

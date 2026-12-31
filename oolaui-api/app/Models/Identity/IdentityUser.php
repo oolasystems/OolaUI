@@ -12,11 +12,20 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+#[Fillable(['name', 'email', 'password', 'avatar_path'])]
+#[Hidden(['password', 'remember_token', 'avatar_path'])]
 class IdentityUser extends Authenticatable
 {
     protected $table = 'identity_users';
+
+    protected $appends = ['avatar_url'];
+
+    public function getAvatarUrlAttribute(): ?string
+    {
+        return $this->avatar_path
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($this->avatar_path)
+            : null;
+    }
     /** @use HasFactory<IdentityUserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 

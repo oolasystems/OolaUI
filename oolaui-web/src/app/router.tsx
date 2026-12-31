@@ -10,6 +10,8 @@ import PageDesignerPage from '../modules/studio/pages/pages/PageDesignerPage';
 import ProjectsPage from '../modules/studio/pages/projects/ProjectsPage';
 import ProjectWizardPage from '../modules/studio/pages/projects/ProjectWizardPage';
 import TemplateCustomizationPage from '../modules/studio/pages/projects/TemplateCustomizationPage';
+import ProjectPlannerPage from '../modules/studio/pages/projects/ProjectPlannerPage';
+import ApplicationShellLibraryPage from '../modules/studio/pages/admin/ApplicationShellLibraryPage';
 
 export default function AppRoutes() {
   return (
@@ -23,6 +25,7 @@ export default function AppRoutes() {
       <Route path={ROUTE_PATHS.studio.root} element={<ProtectedStudio />}>
         <Route index element={<ProjectsPage />} />
         <Route path="projects" element={<ProjectsPage />} />
+        <Route path="planner" element={<ProjectPlannerPage />} />
         <Route path="projects/create" element={<ProjectWizardPage />} />
         <Route path="projects/:projectId/edit" element={<ProjectWizardPage />} />
         <Route path="projects/:projectId/template" element={<TemplateCustomizationPage />} />
@@ -33,6 +36,7 @@ export default function AppRoutes() {
           element={<Navigate to={ROUTE_PATHS.studio.tokens} replace />}
         />
         <Route path="templates" element={<TemplatesPage />} />
+        <Route path="admin/shell-library" element={<ApplicationShellLibraryPage />} />
         <Route path="pages" element={<PageDesignerPage />} />
         <Route path="pages/create" element={<PageDesignerPage />} />
         <Route path="pages/:pageId" element={<PageDesignerPage />} />

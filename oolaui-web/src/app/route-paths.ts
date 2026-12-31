@@ -11,6 +11,8 @@ export const ROUTE_PATHS = {
     pages: '/studio/pages',
     projects: '/studio/projects',
     projectCreate: '/studio/projects/create',
+    planner: '/studio/planner',
+    shellLibrary: '/studio/admin/shell-library',
     projectEdit: (projectId: number | string) => `/studio/projects/${projectId}/edit`,
     projectTemplate: (projectId: number | string) => `/studio/projects/${projectId}/template`,
     projectDesign: (projectId: number | string) => `/studio/projects/${projectId}/design`,
