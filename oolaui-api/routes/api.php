@@ -13,6 +13,10 @@ Route::prefix('v1')->group(function (): void {
     Route::post('/request-demo', [PublicEnquiryController::class, 'demo'])->middleware('throttle:5,1');
 
     Route::prefix('auth')->middleware('throttle:5,1')->group(function (): void {
+        Route::post('/register', [AuthController::class, 'register']);
+        Route::get('/verify-email/{id}/{hash}', [AuthController::class, 'verifyEmail'])
+            ->middleware('signed')
+            ->name('verification.verify');
         Route::post('/login', [AuthController::class, 'login']);
     });
 

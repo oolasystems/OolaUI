@@ -1,0 +1,116 @@
+/* Oola UI shared component foundations and controls. All colours resolve through platform tokens. */
+.oola-control-label {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--text-primary, var(--ink, #18243b));
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.oola-input,
+.oola-dropdown,
+.oola-combobox,
+.oola-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 7px;
+  background: var(--surface, #fff);
+  color: var(--text-primary, #18243b);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.oola-input::placeholder,
+.oola-textarea::placeholder { color: var(--text-muted, #718096); opacity: 1; }
+.oola-input:hover,
+.oola-dropdown:hover,
+.oola-combobox:hover,
+.oola-textarea:hover { border-color: var(--border-strong, #9aabba); }
+.oola-input:focus-visible,
+.oola-dropdown:focus-visible,
+.oola-combobox:focus-visible,
+.oola-textarea:focus-visible {
+  outline: 0;
+  border-color: var(--ring, var(--brand-teal, #0bc8b5));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #0bc8b5) 20%, transparent);
+}
+.oola-input[aria-invalid="true"],
+.oola-password-field .oola-input[aria-invalid="true"] { border-color: var(--danger, #c83d4d); }
+.oola-input:disabled,
+.oola-dropdown:disabled,
+.oola-textarea:disabled { opacity: .58; cursor: not-allowed; background: var(--surface-secondary, #f1f4f7); }
+.oola-form-field,
+.oola-password-field { display: grid; gap: 7px; min-width: 0; }
+.oola-form-field__hint,
+.oola-control-hint { margin: 0; color: var(--text-secondary, #526176); font-size: 12px; line-height: 1.5; }
+.oola-form-field__error,
+.oola-control-error { margin: 0; color: var(--danger, #c83d4d); font-size: 12px; line-height: 1.5; }
+.oola-password-field__control { position: relative; display: flex; align-items: center; min-width: 0; }
+.oola-password-field__input { padding-right: 48px; }
+.oola-icon-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary, #526176);
+  cursor: pointer;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.oola-icon-button:hover:not(:disabled) { color: var(--text-primary, #18243b); background: var(--surface-secondary, #f1f4f7); }
+.oola-icon-button:focus-visible { outline: 2px solid var(--ring, #0bc8b5); outline-offset: 2px; }
+.oola-icon-button:disabled { opacity: .5; cursor: not-allowed; }
+.oola-icon-button__icon { display: inline-flex; align-items: center; justify-content: center; }
+.oola-password-field__toggle { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); }
+.oola-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 7px;
+  background: var(--surface, #fff);
+  color: var(--text-primary, #18243b);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.oola-button--primary { background: var(--primary, #0bc8b5); border-color: var(--primary, #0bc8b5); color: var(--primary-foreground, #082d2a); }
+.oola-button--secondary { background: var(--surface-secondary, #f1f4f7); }
+.oola-button--outline { background: transparent; }
+.oola-button--danger { background: var(--danger, #c83d4d); border-color: var(--danger, #c83d4d); color: white; }
+.oola-button--ghost { border-color: transparent; background: transparent; }
+.oola-button--sm { min-height: 34px; padding: 0 12px; font-size: 12px; }
+.oola-button--lg { min-height: 48px; padding: 0 20px; font-size: 14px; }
+.oola-button:hover:not(:disabled) { filter: brightness(.97); }
+.oola-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--ring, #0bc8b5) 28%, transparent); outline-offset: 2px; }
+.oola-button:disabled { opacity: .58; cursor: not-allowed; }
+.oola-button__spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: oola-spin .7s linear infinite; }
+@keyframes oola-spin { to { transform: rotate(360deg); } }
+.oola-checkbox { display: inline-flex; align-items: center; gap: 9px; color: var(--text-primary, #18243b); font-size: 13px; cursor: pointer; }
+.oola-checkbox__control { width: 17px; height: 17px; margin: 0; accent-color: var(--primary, #0bc8b5); }
+.oola-checkbox__label { line-height: 1.4; }
+.oola-otp { display: flex; align-items: center; gap: 9px; }
+.oola-otp__digit { width: 44px; min-width: 0; padding: 8px 4px; text-align: center; font-size: 19px; font-weight: 650; }
+@media (max-width: 480px) {
+  .oola-otp { gap: 6px; }
+  .oola-otp__digit { width: min(12vw, 42px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oola-input, .oola-button, .oola-icon-button { transition: none; }
+  .oola-button__spinner { animation-duration: 1.5s; }
+}

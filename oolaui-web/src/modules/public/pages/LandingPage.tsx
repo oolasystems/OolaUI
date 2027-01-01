@@ -54,15 +54,15 @@ function StudioPreview() {
       <div className="floating-note note-ai">
         <span>✦</span>
         <div>
-          <b>AI Assisted</b>
-          <small>Turn ideas into interfaces</small>
+          <b>Visual design</b>
+          <small>Shape reusable interfaces</small>
         </div>
       </div>
       <div className="floating-note note-code">
         <span>✓</span>
         <div>
-          <b>Code Ready</b>
-          <small>Designed for developers</small>
+          <b>Developer focused</b>
+          <small>Built around developer workflows</small>
         </div>
       </div>
     </div>
@@ -92,7 +92,7 @@ export default function LandingPage() {
             <a className="button button-secondary" href="/login">
               Sign In
             </a>
-            <a className="button button-primary" href="/studio/tokens">
+            <a className="button button-primary" href="/register">
               Start Free →
             </a>
           </div>
@@ -112,14 +112,14 @@ export default function LandingPage() {
                 <span>to application.</span>
               </h1>
               <p className="hero-lead">
-                Design stunning interfaces, transform ideas into working
-                experiences, and generate clean application code. One
-                intelligent workspace. Endless possibilities.
+                Design interfaces, shape reusable design systems and organise your
+                application foundations in one visual workspace. React code
+                generation is part of the product roadmap.
               </p>
               <div className="hero-actions">
                 <a
                   className="button button-primary button-large"
-                  href="/studio/tokens"
+                  href="/register"
                 >
                   Start Creating Free →
                 </a>
@@ -144,9 +144,9 @@ export default function LandingPage() {
             <i />
             <span>DESIGN SYSTEMS</span>
             <i />
-            <span>AI-ASSISTED WORKFLOWS</span>
+            <span>DESIGN WORKFLOWS</span>
             <i />
-            <span>PRODUCTION-READY CODE</span>
+            <span>REACT-FIRST ROADMAP</span>
           </div>
         </section>
         <section className="section-space" id="features">
@@ -178,13 +178,13 @@ export default function LandingPage() {
                 ],
                 [
                   "⌘",
-                  "Clean code generation",
-                  "Turn approved designs into readable, maintainable React code.",
+                  "React code generation",
+                  "A planned output capability built on a structured, reusable design foundation.",
                 ],
                 [
                   "✦",
-                  "AI assistance",
-                  "Accelerate ideation and interface creation with intelligent assistance.",
+                  "Design foundations",
+                  "Organise visual decisions, reusable components and project structure.",
                 ],
                 [
                   "⇧",
@@ -205,7 +205,7 @@ export default function LandingPage() {
           <div className="site-container">
             <div className="section-intro">
               <span className="section-kicker">HOW IT WORKS</span>
-              <h2>From concept to code, in one flow.</h2>
+              <h2>From concept to a structured design foundation.</h2>
               <p>
                 Build the structure, refine the visual language, and move
                 forward with a clear implementation.
@@ -221,8 +221,8 @@ export default function LandingPage() {
                 ],
                 [
                   "03",
-                  "Generate",
-                  "Export framework-independent resources and application code.",
+                  "Prepare",
+                  "Review the design foundation and prepare for future code generation.",
                 ],
               ].map(([n, t, d]) => (
                 <div className="workflow-step" key={n}>
@@ -239,12 +239,12 @@ export default function LandingPage() {
             <div>
               <span className="section-kicker">READY WHEN YOU ARE</span>
               <h2>Bring your next big idea to life.</h2>
-              <p>Start creating with Oola UI Studio.</p>
+              <p>Explore the Oola UI Studio workspace and its visual design foundations.</p>
             </div>
             <div className="closing-actions">
               <a
                 className="button button-primary button-large"
-                href="/studio/tokens"
+                href="/register"
               >
                 Start Creating Free →
               </a>

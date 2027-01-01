@@ -56,3 +56,12 @@ export * from "./data/oola-sparkline";
 export * from "./feedback/oola-visually-hidden";
 export * from "./feedback/oola-live-region";
 export * from "./navigation/oola-skip-link";
+
+// Additional Oola UI families and controls
+export * from "./controls/actions/oola-icon-button";
+export * from "./controls/text/oola-password-input";
+export * from "./controls/text/oola-otp-input";
+export * from "./controls/date-time/oola-datetime-local";
+export * from "./chrome/Brand";
+export * from "./custom/component-contract";
+export * from "./custom/component-registry";

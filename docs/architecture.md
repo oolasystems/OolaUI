@@ -1,13 +1,13 @@
 # Oola UI — Technical Architecture
 
 **Document ID:** OUI-ARCH-001  
-**Version:** 1.1  
+**Version:** 1.2  
 **Owner:** Oola Systems  
 **Product URL:** `https://oolaui.oolasystems.com/`  
 **API URL:** `https://oolaui-api.oolasystems.com/`  
 **Hosting:** MilesWeb  
 **Status:** Current architecture baseline; implementation and verification status distinguished below  
-**Last updated:** 30 December 2026
+**Last updated:** 1 January 2027
 
 ## 1. Executive summary
 
@@ -297,3 +297,211 @@ AI provider calls must remain server-side. Provider adapters should manage model
 ## 14. Architecture change control
 
 A change to module ownership, API versioning, authentication, persistence model, generated output contract, hosting topology or security boundary should update this document and the product checklist. Record the decision, reason, migration impact and verification evidence.
+---
+
+## 15. Studio workspace architecture — expanded baseline
+
+### 15.1 Application areas and access boundaries
+
+Oola UI has two distinct operational contexts:
+
+1. **Studio user workspace** — project owners and authorized collaborators create projects, customize project-level shells, design pages, manage components and inspect generated code.
+2. **Platform administration** — authorized Oola UI platform administrators manage platform-wide resources such as built-in application-shell definitions and platform configuration.
+
+These contexts must not be conflated. A platform-only action must not appear as an enabled user action merely because the frontend route is known. The backend must enforce the same role/permission boundary. Hiding a menu item is a usability measure, not an authorization control.
+
+### 15.2 Project workspace and project ownership
+
+The project workspace is server-backed. A project is a durable user-owned Studio resource, not merely a browser-local design session.
+
+A project record should carry, as applicable:
+- Stable project identifier and owner.
+- Project name, description and project type.
+- Selected language, framework and technology stack.
+- Selected template/shell reference and project-specific shell configuration.
+- Workspace-relative storage identifier.
+- Lifecycle status and timestamps.
+- Version/revision metadata where supported.
+
+Ownership rules:
+- Every list, read, update, delete, page, asset and export operation must be scoped to the authenticated user or an explicitly authorized collaborator.
+- Never trust a project ID supplied by the browser as proof of ownership.
+- Workspace paths must be resolved server-side from trusted identifiers; reject traversal and paths outside the project workspace root.
+- Project deletion and workspace cleanup require explicit policy, confirmation and safe handling of dependent pages/assets.
+- A user's project customization must not mutate a platform built-in shell definition.
+
+The exact collaboration model is not assumed to exist. Until implemented and tested, project ownership is single-owner with no implied team sharing.
+
+### 15.3 Shell definition versus project shell instance
+
+Keep three concepts separate:
+
+- **Built-in shell definition:** platform-maintained reusable starting point. It is centrally controlled and should be immutable to ordinary Studio users.
+- **Custom shell definition:** a separately owned reusable shell, subject to the applicable owner/permission model.
+- **Project shell configuration/instance:** the selected shell and its project-specific settings, such as enabled regions, sidebar mode, content width, padding and page-title/breadcrumb options.
+
+When a project selects a built-in shell, it should create or store a project-level configuration/reference. It must not write custom values back into the shared built-in definition. A future shell update policy should explicitly decide whether existing projects receive updates automatically, are offered an update, or remain pinned to a version.
+
+### 15.4 Application shell regions and layout contract
+
+The standard region vocabulary is:
+- `header`
+- `left_sidebar`
+- `content`
+- `right_sidebar`
+- `footer`
+
+The default Studio project composition is **Header + Left Sidebar + Content + Footer**.
+
+The content region is mandatory in a valid application shell. Header, sidebars and footer may be optional depending on the selected layout. Left and right sidebars should not both be enabled unless the selected shell definition explicitly supports a dual-sidebar layout.
+
+Project shell options may include:
+- Sidebar mode: expanded, compact/collapsed or hidden.
+- Container width: fluid/full width or a defined constrained width.
+- Content padding: none, compact, medium or spacious.
+- Breadcrumb visibility.
+- Page-title area visibility.
+- Region visibility and ordering where supported.
+- Responsive collapse behavior at defined breakpoints.
+
+The backend should validate supported region combinations and option values. The frontend should not persist arbitrary unvalidated JSON as a valid shell.
+
+### 15.5 Page Designer workspace composition
+
+The Page Designer is an IDE-like workspace, not a normal content page. Its structural regions are:
+
+- **Global application header:** Oola UI identity, main application navigation, account controls and global actions.
+- **Designer command/menu row:** File, Edit, View, Insert, Arrange, Format, Tools, AI and Help as supported by the current release. Application Shell is a main menu destination/action, not a duplicate dropdown in the account or right toolbar.
+- **Designer toolbar:** compact icon actions for document and editing operations. The toolbar must not lose or duplicate controls during responsive layout changes.
+- **Mode selector:** Designer, Code and Preview, with a short visible text label beside each mode icon where icons are used. Keep the mode selector grouped at the far right of the designer toolbar.
+- **Page context row:** page name, project name and viewport controls.
+- **Toolbox:** searchable, categorized component/layout palette.
+- **Canvas:** selected page composition with selectable elements and shell regions.
+- **Workspace inspector:** Project Explorer and Properties tabs, with selection synchronized to the canvas.
+
+The exact set of enabled commands depends on implementation. Disabled or planned actions must be visibly disabled or clearly marked as unavailable; they must not pretend to execute.
+
+### 15.6 Page design document model
+
+The durable page model should represent structure and properties rather than storing only rendered HTML or screenshots.
+
+A conceptual page document contains:
+- Document schema version.
+- Page identity, title and metadata.
+- Viewport/responsive configuration.
+- Root layout and shell-region references.
+- Ordered component nodes.
+- Stable node identifiers.
+- Component type and component schema/version.
+- Parent/child relationships.
+- Typed properties and style/token references.
+- Optional interaction/behavior declarations.
+- Accessibility metadata.
+- Asset references.
+- Revision and save metadata.
+
+Each node must have a stable ID so that selection, inspector editing, reordering, undo/redo, diffing and regeneration can target the correct element. Validate node types, property types, nesting rules, maximum depth and references before saving or rendering.
+
+The current UI palette includes layout and content categories. The definitive catalogue should be derived from the implemented component registry rather than maintained as a second, drifting list in documentation.
+
+### 15.7 Editor state and persistence boundaries
+
+Separate transient editor state from durable project data.
+
+**Transient state** may include:
+- Current selection.
+- Open inspector tab.
+- Toolbox search/category.
+- Zoom and temporary viewport selection.
+- Open panels and local interaction state.
+- Unsaved undo/redo history.
+
+**Durable state** includes:
+- Page structure and properties.
+- Page metadata.
+- Project shell configuration.
+- Reusable project-owned assets and components when supported.
+- Saved revisions.
+
+A save indicator must distinguish saved, saving, unsaved, failed and conflict states. Do not display “Saved” until the API confirms persistence. If autosave is introduced, define debounce, retry, conflict and recovery behavior. Do not silently discard unsaved edits when switching Designer/Code/Preview or navigating away.
+
+### 15.8 Theme and appearance architecture
+
+The application appearance setting and a project's generated application-shell theme are separate concerns.
+
+- **Platform appearance:** controls Oola UI Studio chrome and workspace surfaces.
+- **Project design tokens/themes:** control the application being designed.
+- **Shell preview appearance:** renders the selected project shell using project design values and must not inherit platform colours accidentally.
+
+Use semantic theme tokens such as:
+- `app-bg`, `surface`, `surface-raised`, `surface-muted`
+- `text-primary`, `text-secondary`, `text-muted`
+- `border-subtle`, `border-strong`
+- `accent`, `accent-hover`, `focus-ring`
+- `success`, `warning`, `danger`, `info`
+
+Every shared component and editor subview must consume semantic tokens. Avoid hard-coded dark/light backgrounds in shared components. Theme switching must not invert text and surface roles, leave fixed-dark islands, or produce low-contrast controls. Theme selection should be consistent across the top navigation, project pages, wizard, shell preview, toolbox, canvas, inspector and Code view.
+
+### 15.9 Account menu and profile management
+
+The authenticated account menu should consistently expose the following actions where enabled:
+1. **My Profile** — view and update permitted profile information.
+2. **Change Password** — verify current credentials or approved re-authentication and update password securely.
+3. **Change Profile Photo** — select, validate, upload and display a profile image.
+4. **Sign Out** — revoke the current API token and clear client authentication state.
+
+Remove Profile Photo may be offered as a secondary action only when a photo exists and the product decision includes it. It is not a substitute for the four core actions above.
+
+The menu should show the user's display name, email and role/description. The avatar should use the stored image when available and initials as a fallback. Keyboard focus, escape-to-close, outside-click behavior and accessible labels are required. Each action must have a real route/dialog/API workflow; do not ship inert menu items.
+
+### 15.10 Code and preview boundaries
+
+The Code view is an inspection/generation surface. If it is read-only, label it clearly. Generated code should be derived from the saved or current validated page model and should not be represented as an editable source project unless source editing and round-trip parsing are implemented.
+
+Preview should render the design model through a restricted renderer or isolated origin. Never execute arbitrary user-generated code within the authenticated Studio origin. Code generation and build validation remain separate from canvas rendering.
+
+---
+
+## 16. API and data contracts to keep explicit
+
+The following are architectural contracts to document and test as their corresponding endpoints become available:
+
+| Area | Contract requirements |
+|---|---|
+| Projects | List, create, show, update and delete with owner scope and validation |
+| Project shell | Read/update project-level shell configuration; validate region and option values |
+| Templates | Search, pagination, detail, create/update and ownership/system-template rules |
+| Pages | CRUD, ordering, page-document validation, revision/save semantics |
+| Profile | Read/update safe profile fields; never accept privileged role changes from profile form |
+| Password | Current-password/re-authentication policy, strong validation, token/session policy |
+| Profile photo | MIME/content validation, size limit, safe storage, replacement and removal |
+| Platform shells | Platform-admin-only list/manage/publish operations; protect built-in definitions |
+| Assets | Owner-scoped upload/read/delete and safe path handling |
+
+For each endpoint record the route, HTTP method, request/response schema, authorization policy, validation rules, error contract and automated test reference. Do not infer endpoint availability from a frontend control.
+
+## 17. Quality attributes and non-functional requirements
+
+- **Contrast:** normal text should meet WCAG 2.2 AA contrast targets; large text and UI controls must also be checked.
+- **Responsive editor:** desktop is the primary editing target; tablet/mobile should use deliberate panel collapse/drawer behavior.
+- **Performance:** avoid rendering the entire component tree on every property keystroke; use stable IDs and scoped updates.
+- **Reliability:** failed saves preserve local edits and provide retry/recovery.
+- **Security:** project ownership, file validation and server-side permission checks are mandatory.
+- **Portability:** design documents and exported assets should use stable, documented formats.
+- **Maintainability:** one canonical theme token source and one component registry should drive UI and documentation.
+- **Observability:** capture actionable errors without logging tokens, passwords or private design payloads unnecessarily.
+
+## 18. Architecture verification checklist
+
+- [ ] Platform administrator routes and APIs enforce platform-level permissions.
+- [ ] Ordinary users cannot edit built-in shell definitions.
+- [ ] Project shell customization is stored independently from shell definitions.
+- [ ] Content region is validated as required.
+- [ ] Page document schema is versioned and validated.
+- [ ] Node IDs remain stable through edits and reloads.
+- [ ] Save state reflects API persistence accurately.
+- [ ] Designer, Code and Preview operate on the same page identity.
+- [ ] Platform theme and project design theme are isolated.
+- [ ] All shared surfaces use semantic theme tokens.
+- [ ] Profile menu actions are wired to real workflows.
+- [ ] Uploads and workspace paths are owner-scoped and validated.

@@ -1,9 +1,9 @@
 # Oola UI — Product Scope, Feature and Release Checklist
 
 **Document ID:** OUI-CHK-001  
-**Version:** 1.1  
+**Version:** 1.2  
 **Owner:** Oola Systems  
-**Baseline:** 30 December 2026  
+**Baseline:** 1 January 2027  
 **Status:** Living product source of truth; statuses below reflect evidence available as of this update
 
 ## 1. Purpose and definition of done
@@ -274,3 +274,181 @@ Update this table after each release. Do not enter a pass result without running
 | Pending | Local | `npm run test` | Not recorded in this update | — | — |
 | Pending | Local | `npm run build` | Not recorded in this update | — | — |
 | Pending | Production | Identity + Studio smoke tests | Not recorded in this update | — | — |
+---
+
+## PART K — Global application shell, navigation and account management
+
+| # | Capability | Acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Shared authenticated header | Consistent brand, navigation, spacing and height across Projects, Templates, Design Tokens, Shell Library and project setup | `[~]` |
+| 2 | Theme-aware global header | Header surface, text, icons, borders and hover/focus states follow Light/Dark/System | `[~]` |
+| 3 | Primary navigation | Only implemented and authorized destinations are shown | `[~]` |
+| 4 | Platform-admin navigation | Application Shell Library is visible only to platform administrators and protected by backend permission | `[~]` |
+| 5 | Account menu identity | Displays correct avatar/initials, display name, email and role/description | `[~]` |
+| 6 | My Profile | Opens a profile page/dialog, loads current profile and saves permitted fields | `[ ]` |
+| 7 | Change Password | Securely changes password with validation and clear feedback | `[ ]` |
+| 8 | Change Profile Photo | Validates and uploads image, updates avatar and survives reload | `[ ]` |
+| 9 | Profile photo fallback | Missing/broken image falls back to initials/default avatar without layout shift | `[~]` |
+| 10 | Remove Profile Photo | If offered, removes stored image safely and restores fallback avatar | `[ ]` |
+| 11 | Sign Out | Revokes current token where supported and clears all protected client state | `[~]` |
+| 12 | Account menu accessibility | Keyboard, Escape, outside click, focus restoration and accessible names | `[ ]` |
+
+## PART L — Project workspace and project lifecycle
+
+| # | Capability | Acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Projects landing | Lists only projects the current user may access | `[~]` |
+| 2 | Project card metadata | Name, description, project type, status and relevant stack are displayed accurately | `[~]` |
+| 3 | Create project | Creates a server-backed project with validated settings | `[~]` |
+| 4 | Edit project details | Updates metadata without deleting workspace/pages | `[~]` |
+| 5 | Open project | Opens the correct project and retains its identity across routes | `[~]` |
+| 6 | Project workspace path | Uses server-generated safe workspace identifiers; no client-controlled path traversal | `[~]` |
+| 7 | Project ownership | Every project operation is scoped and authorized server-side | `[~]` |
+| 8 | Project deletion | Confirms destructive action and handles workspace/assets according to policy | `[ ]` |
+| 9 | Project empty/loading/error states | Each state is clear and recoverable | `[~]` |
+| 10 | Project persistence | Project settings survive refresh and a new authenticated session | `[~]` |
+
+## PART M — Template selection and application-shell composition
+
+| # | Capability | Acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Template collections | User can browse available starting layouts and descriptions | `[~]` |
+| 2 | Default shell | Header + Left Sidebar + Content + Footer is the default starting layout | `[~]` |
+| 3 | Header region | Optional header can be enabled/disabled and previewed | `[~]` |
+| 4 | Left sidebar region | Optional left sidebar can be enabled/disabled and previewed | `[~]` |
+| 5 | Content region | Content is mandatory and cannot be removed from a valid shell | `[~]` |
+| 6 | Right sidebar region | Optional right sidebar is supported only in valid layouts | `[~]` |
+| 7 | Footer region | Optional footer can be enabled/disabled and previewed | `[~]` |
+| 8 | Sidebar mode | Expanded/compact/collapsed modes preview and persist correctly | `[~]` |
+| 9 | Container width | Fluid/constrained width options preview and persist correctly | `[~]` |
+| 10 | Content padding | Supported padding options preview and persist correctly | `[~]` |
+| 11 | Breadcrumb option | Visibility setting affects preview and saved project | `[~]` |
+| 12 | Page-title option | Visibility setting affects preview and saved project | `[~]` |
+| 13 | Live preview accuracy | Preview matches the saved region set and layout options | `[~]` |
+| 14 | Preview responsiveness | Preview does not overlap, clip or become unreadable at supported widths | `[~]` |
+| 15 | Project-level shell isolation | Customization does not mutate shared built-in shell definitions | `[ ]` |
+| 16 | Save/reload shell settings | All shell settings reload accurately from the API | `[~]` |
+
+## PART N — Application Shell Library (platform administration)
+
+| # | Capability | Acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Platform-only access | Route, UI and API are restricted to platform administrators | `[~]` |
+| 2 | Shell catalogue | Lists built-in and authorized custom shell definitions | `[~]` |
+| 3 | Shell search | Searches name, layout and supported metadata | `[~]` |
+| 4 | Shell filters | Type, layout, device and ownership filters work | `[~]` |
+| 5 | Grid/list view | Both views show equivalent shell information | `[~]` |
+| 6 | Shell detail panel | Shows preview, description, layout structure and variants | `[~]` |
+| 7 | Built-in/custom distinction | Origin and ownership are visible | `[~]` |
+| 8 | Create custom shell | Creates a validated platform/custom definition through API | `[ ]` |
+| 9 | Import shell | Validates package, schema and assets before import | `[ ]` |
+| 10 | Edit/publish shell | Permissioned versioned management of shell definitions | `[ ]` |
+| 11 | Built-in protection | Ordinary project users cannot modify built-in definitions | `[ ]` |
+| 12 | Shell version policy | Existing projects have documented update/pinning behavior | `[ ]` |
+
+## PART O — Page Designer IDE workspace
+
+| # | Capability | Acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Designer workspace shell | Menu, toolbar, page context, toolbox, canvas and inspector align without overlap | `[~]` |
+| 2 | Main menu row | File/Edit/View/Insert/Arrange/Format/Tools/AI/Help actions are grouped consistently | `[~]` |
+| 3 | Application Shell main menu | Shell access is a main menu option; no redundant dropdown or duplicate right-side item | `[~]` |
+| 4 | Toolbar document actions | New/Open/Save are present and work where enabled | `[~]` |
+| 5 | Toolbar edit actions | Undo/Redo/Cut/Copy/Paste/Delete work and reflect availability | `[~]` |
+| 6 | Toolbar selection tools | Selection and supported canvas tools work | `[~]` |
+| 7 | Toolbar arrangement tools | Align/distribute/lock controls work where enabled | `[~]` |
+| 8 | Toolbar completeness | Icons do not disappear, wrap unexpectedly or overlap at supported desktop widths | `[~]` |
+| 9 | Mode selector | Designer, Code and Preview are grouped at the right of the editing toolbar | `[~]` |
+| 10 | Mode labels | Each mode displays a short readable label beside its icon | `[~]` |
+| 11 | Mode switching | Switching modes retains project and page context | `[~]` |
+| 12 | Page context row | Page name and project identity are correct and editable as supported | `[~]` |
+| 13 | Viewport presets | Desktop/tablet/mobile selections update canvas viewport | `[~]` |
+| 14 | Zoom controls | Zoom in/out and displayed percentage remain synchronized | `[~]` |
+| 15 | Grid toggle | Grid visibility follows the toolbar state | `[~]` |
+| 16 | Toolbox search | Search filters available component controls accurately | `[~]` |
+| 17 | Toolbox categories | Layout/Basic/Inputs/Navigation/Data/Media/Feedback/Advanced/Custom show correct items | `[~]` |
+| 18 | Toolbox insertion | Click/drag adds a valid component node to the page model | `[~]` |
+| 19 | Canvas empty state | Explains how to add the first component and provides a usable action | `[~]` |
+| 20 | Canvas selection | Selected element has clear visual feedback and stable identity | `[~]` |
+| 21 | Project Explorer | Shows page/layer structure and supports documented operations | `[~]` |
+| 22 | Properties inspector | Displays relevant properties for selected component | `[~]` |
+| 23 | Selection synchronization | Canvas and Project Explorer selection remain synchronized | `[ ]` |
+| 24 | Inspector editing | Supported property edits update the page model and canvas | `[~]` |
+| 25 | Undo/redo history | Reverses/reapplies supported editing operations correctly | `[ ]` |
+| 26 | Save state | Distinguishes saved, saving, unsaved, failed and conflict states | `[~]` |
+| 27 | Page persistence | Saved document reloads with equivalent structure and properties | `[ ]` |
+| 28 | Responsive panel behavior | Toolbox/inspector collapse or become drawers on narrow screens | `[ ]` |
+
+## PART P — Code and Preview modes
+
+| # | Capability | Acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Code view identity | Displays the correct page/file name and project context | `[~]` |
+| 2 | Code editability disclosure | Clearly states read-only or editable behavior | `[~]` |
+| 3 | Syntax presentation | Code has readable typography, syntax contrast and scrolling | `[~]` |
+| 4 | Back to Designer | Returns to the same page and selection/context where possible | `[~]` |
+| 5 | Code reflects design | Code output is derived from the current validated page model | `[ ]` |
+| 6 | Preview reflects design | Preview shows the same page/shell state as the designer | `[~]` |
+| 7 | Preview viewport | Desktop/tablet/mobile options are reflected accurately | `[~]` |
+| 8 | Preview isolation | No arbitrary generated code runs in authenticated Studio origin | `[ ]` |
+| 9 | Unsaved preview status | User can tell whether preview includes unsaved edits | `[ ]` |
+| 10 | Diagnostics | Validation errors/warnings are shown with useful context | `[ ]` |
+
+## PART Q — Platform appearance and theme consistency
+
+| # | Capability | Acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Light appearance | All Studio chrome and pages use consistent light surfaces and readable text | `[~]` |
+| 2 | Dark appearance | All Studio chrome and pages use consistent dark surfaces and readable text | `[~]` |
+| 3 | System appearance | Follows operating-system preference and updates appropriately | `[~]` |
+| 4 | Semantic theme tokens | Shared components consume semantic background/text/border/accent tokens | `[~]` |
+| 5 | No fixed-theme islands | No page, toolbar, sidebar or code view remains unintentionally fixed to one theme | `[~]` |
+| 6 | Project/platform theme separation | Project preview uses project design tokens, not accidental Studio chrome values | `[ ]` |
+| 7 | Text contrast | Primary, secondary, muted, placeholder and disabled text remain legible | `[~]` |
+| 8 | Control contrast | Inputs, selects, checkboxes, buttons and selected states are distinguishable | `[~]` |
+| 9 | Focus visibility | Keyboard focus is visible in all themes | `[ ]` |
+| 10 | Theme regression suite | All screens in the design specification are checked in Light/Dark/System | `[ ]` |
+
+## PART R — Accessibility, usability and visual regression
+
+| # | Capability | Acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Keyboard navigation | All menus, toolbar actions, toolbox items and dialogs are keyboard reachable | `[ ]` |
+| 2 | Accessible icon buttons | Icon-only controls have accessible names and tooltips | `[~]` |
+| 3 | Focus management | Dialog/menu open and close behavior preserves logical focus | `[ ]` |
+| 4 | Contrast | Text and interactive controls meet WCAG 2.2 AA target | `[ ]` |
+| 5 | Responsive navigation | Header and primary navigation remain usable at supported widths | `[~]` |
+| 6 | No unintended overflow | Pages avoid clipped controls and horizontal overflow | `[~]` |
+| 7 | Visual regression | Shared header, wizard, preview, toolbox, canvas and Code view have baseline screenshots | `[ ]` |
+| 8 | Cross-page consistency | Shared controls use the same spacing, typography, shape and state rules | `[~]` |
+
+## PART S — Required end-to-end acceptance journeys
+
+- [ ] **New project:** sign in → Projects → Create New Project → project settings → select template → customize shell → review/save → open project.
+- [ ] **Edit project:** open existing project → edit settings → preserve existing workspace/pages → save → reload and verify.
+- [ ] **Customize shell:** select collection → change regions/options → inspect live preview → save → navigate away → reopen and verify.
+- [ ] **Platform shell administration:** platform admin → Application Shell Library → search/filter/select shell → inspect details; verify non-admin is denied.
+- [ ] **Page composition:** open project → Page Designer → search toolbox → insert component → select in canvas/tree → edit properties → save → reload.
+- [ ] **Designer modes:** switch Designer → Code → Preview → Designer and verify page identity and state remain consistent.
+- [ ] **Profile management:** account menu → My Profile → save profile → Change Password → Change Profile Photo → verify avatar → Sign Out.
+- [ ] **Theme consistency:** change Light/Dark/System and verify global header, wizard, template preview, shell library, toolbox, canvas, inspector and Code view.
+- [ ] **Failure recovery:** simulate API/network/save failure and verify user input is retained with a clear retry path.
+
+## PART T — Evidence register and maintenance rules
+
+For each completed row, record:
+- Verification date and environment.
+- Exact command or manual scenario.
+- Test count/result where applicable.
+- Commit SHA or deployment identifier.
+- Relevant screenshot/video or test report reference.
+- Known limitation and owner.
+
+A status of `[~]` means the UI or implementation has been observed but full acceptance evidence is incomplete. Do not promote a row to `[x]` solely because it appears in a screenshot.
+
+When a route, menu item, screen, data contract or permission changes:
+1. Update this checklist.
+2. Update the corresponding screen flow in `design.md`.
+3. Update ownership/API/security boundaries in `architecture.md`.
+4. Update phase dependencies and exit criteria in `plan.md`.
+5. Add a regression test or manual verification scenario.

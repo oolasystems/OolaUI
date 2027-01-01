@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { ROUTE_PATHS } from './route-paths';
 import ProtectedStudio from './ProtectedStudio';
 import LoginPage from '../modules/identity/pages/LoginPage';
+import RegisterPage from '../modules/identity/pages/RegisterPage';
 import LandingPage from '../modules/public/pages/LandingPage';
 import PublicInfoPage from '../modules/public/pages/PublicInfoPage';
 import DesignTokensPage from '../modules/studio/pages/design-tokens/DesignTokensPage';
@@ -18,6 +19,7 @@ export default function AppRoutes() {
     <Routes>
       <Route path={ROUTE_PATHS.root} element={<LandingPage />} />
       <Route path={ROUTE_PATHS.login} element={<LoginPage />} />
+      <Route path={ROUTE_PATHS.register} element={<RegisterPage />} />
       <Route path={ROUTE_PATHS.about} element={<PublicInfoPage kind="about" />} />
       <Route path={ROUTE_PATHS.contact} element={<PublicInfoPage kind="contact" />} />
       <Route path={ROUTE_PATHS.requestDemo} element={<PublicInfoPage kind="demo" />} />

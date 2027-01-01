@@ -1,10 +1,10 @@
 # Oola UI — Product and Experience Design Specification
 
 **Document ID:** OUI-DES-001  
-**Version:** 1.1  
+**Version:** 1.2  
 **Owner:** Oola Systems  
 **Scope:** Web platform, Identity experience, Studio workspace and frontend code generation  
-**Last updated:** 30 December 2026
+**Last updated:** 1 January 2027
 
 ## 1. Product vision
 
@@ -293,3 +293,288 @@ A first-time user should be able to:
 8. Export supported output with clear limitations.
 
 Each journey must be verified on local and production deployments before being described as production-ready.
+---
+
+## 17. Detailed screen inventory and interaction specification
+
+This section records the expanded Studio experience and the current design direction. It is a design reference, not proof that every listed interaction is already implemented.
+
+### 17.1 Global authenticated application shell
+
+The global shell is shared by Projects, Templates, Design Tokens, Application Shell Library and project setup pages.
+
+**Top navigation responsibilities**
+- Oola UI brand and Studio identity.
+- Primary navigation to user workspace destinations.
+- Platform administration destination only for authorized platform administrators.
+- Notifications/help/theme controls where enabled.
+- Authenticated account menu at the far right.
+
+**Visual rules**
+- Keep a stable header height and alignment across pages.
+- Use the selected platform appearance consistently.
+- Avoid a fixed dark header when Light mode is selected or a fixed light header in Dark mode.
+- Maintain readable text/icon contrast and visible keyboard focus.
+- Do not allow page-specific CSS to unintentionally override the global header.
+
+### 17.2 Account context menu
+
+The account menu should contain:
+- User avatar or initials.
+- Display name.
+- Email address.
+- Role/description.
+- My Profile.
+- Change Password.
+- Change Profile Photo.
+- Sign Out.
+
+If the user has no profile photo, show initials or a default avatar. If a photo exists, show it with a deterministic fallback when the image fails. Profile photo upload should show progress, validation and success/failure feedback. Password change should never expose the current or new password in logs or UI text. Sign Out should clear authenticated client state and revoke the active token when the API supports it.
+
+### 17.3 Projects landing page
+
+Purpose: list, create and reopen the user's projects.
+
+Expected content:
+- Workspace heading and short description.
+- Create New Project action.
+- Project cards/list with name, project type, status and short description.
+- Framework/technology tags where meaningful.
+- Edit Details and Open Project actions.
+- Loading, empty, error and pagination states.
+
+Expected flow:
+1. Open Projects.
+2. Create a new project or select an existing project.
+3. Edit project details without losing its workspace/pages.
+4. Open project to continue template/page design.
+5. Return to Projects and verify the saved project remains present.
+
+Project cards must not expose another user's project. Long descriptions should be clamped or expandable so cards remain scannable. Duplicate projects should be visually distinguishable by their own names and identifiers.
+
+### 17.4 Project creation/edit wizard
+
+The wizard is a guided project setup flow. Editing an existing project must preserve its workspace and saved pages unless the user explicitly changes or deletes them.
+
+**Step 1 — Project settings**
+- Project name and description.
+- Project type (for example Web, Mobile or Windows, subject to supported targets).
+- Language and framework.
+- Technology stack selections.
+- Validation and clear required-field indicators.
+
+**Step 2 — Visual template**
+- Browse/select a starting shell/template.
+- Show a concise description and layout preview.
+- Distinguish supported choices from future/unsupported choices.
+- Default selection follows the standard Header + Left Sidebar + Content + Footer composition unless the user chooses another supported layout.
+
+**Step 3 — Template customization**
+- Live application preview.
+- Shell Components: Header, Left Sidebar, Content, Right Sidebar and Footer.
+- Content remains mandatory.
+- Sidebar mode, container width and content padding.
+- Breadcrumb and page-title visibility.
+- Changes must be reflected in the preview without clipping or overlapping the controls.
+- The preview must show the same region combination that will be saved.
+
+**Step 4 — Review and save**
+- Summarize project settings, selected template and shell configuration.
+- Allow navigation back to correct a setting.
+- Save through the API and show the actual result.
+- On failure, preserve the entered values and allow retry.
+
+**Edit mode**
+- Clearly identify the project being edited.
+- Load its persisted configuration before presenting editable defaults.
+- Do not silently reset an existing shell to the default.
+- Cancel returns to the prior project context without applying unsaved changes.
+
+### 17.5 Template Customization page
+
+This is the project-level shell composition experience. It is distinct from the platform Application Shell Library.
+
+**Layout**
+- Template Collections panel.
+- Live application preview.
+- Customize Application Shell panel.
+
+**Template Collections**
+- Show available starting collections with name, description and visual structure.
+- Selecting a collection updates the preview and settings.
+- Indicate the selected collection clearly.
+- Distinguish system-provided templates from project-owned/custom choices.
+
+**Live preview**
+- Render header, navigation/sidebar, content and footer regions according to the selected configuration.
+- Keep content text and controls readable in both Light and Dark appearance.
+- Prevent sidebar and content overlap.
+- Use responsive scaling or an internal scroll area; do not compress content until it becomes unreadable.
+- Preview must reflect the selected options, not a hard-coded sample layout.
+
+**Customization panel**
+- Enable/disable optional shell regions.
+- Content is mandatory and should appear checked/disabled if it cannot be removed.
+- Select sidebar mode, container width and content padding.
+- Toggle breadcrumbs and page-title area.
+- Save and reopen to confirm project-specific persistence.
+
+### 17.6 Application Shell Library — platform administration
+
+This is a platform-level catalogue and should be shown only to authorized platform administrators. It is not a duplicate project setting page.
+
+Expected catalogue experience:
+- Shell Library, My Shells, Custom Shells, Favorites and Recently Used filters/views where supported.
+- Search by name/layout/keyword.
+- Filter by type, layout and device support.
+- Built-in and Custom distinctions.
+- Grid/list display.
+- Shell cards with thumbnail, name, layout tags and responsive status.
+- Detail panel with preview, description, layout structure and variants.
+- Create Custom Shell and Import Shell actions only when their backend workflows exist.
+- Publish/version controls only when implemented.
+
+Built-in shell definitions must be protected from ordinary-user edits. A project may select and customize a project-level instance without modifying the platform source definition.
+
+### 17.7 Page Designer — IDE workspace
+
+The Page Designer is the central visual composition environment. Its layout should remain predictable across Designer, Code and Preview modes.
+
+**A. Main menu row**
+- File, Edit, View, Insert, Arrange, Format, Tools, AI and Help as implemented.
+- Application Shell is a main menu option for shell-related functionality; do not add a redundant dropdown or duplicate shell option in a separate right-side menu.
+- Menus must be keyboard accessible and should not contain actions that are not implemented.
+
+**B. Editing toolbar**
+- Document actions: New, Open and Save where supported.
+- Edit actions: Undo, Redo, Cut, Copy, Paste and Delete where supported.
+- Selection and canvas tools.
+- Alignment/distribution/arrangement controls where supported.
+- Lock/unlock where supported.
+- Viewport/device and zoom controls.
+- Preview and Generate Code actions only when their workflows are available.
+- Keep icon spacing, separators and disabled states consistent. Toolbar items must not disappear behind the mode selector at common desktop widths.
+
+**C. Mode selector**
+- Designer, Code and Preview.
+- Use an icon plus short text label for each mode.
+- Keep the group aligned to the extreme right of the editing toolbar.
+- Show one selected mode at a time with clear active/focus states.
+- Switching modes should preserve the current project and page context.
+
+**D. Page context row**
+- Page label and editable page name.
+- Project name/context.
+- Desktop/tablet/mobile viewport presets.
+- Zoom controls and grid toggle.
+- Clearly identify the selected viewport and zoom percentage.
+
+**E. Toolbox**
+- Search controls.
+- Categories such as Layout, Basic, Inputs, Navigation, Data, Media, Feedback, Advanced and Custom, subject to the component registry.
+- Compact icon-and-label tiles.
+- Click or drag to add only supported controls.
+- Search results must be keyboard reachable.
+- Empty search state and category empty state must be understandable.
+
+**F. Canvas**
+- Display the page and enabled application-shell regions.
+- Distinguish shell structure from editable page content.
+- Select a component and synchronize selection with Project Explorer and Properties.
+- Show empty state with a clear add-component action.
+- Provide visible selection and drop feedback.
+- Avoid faint text, low-contrast outlines and colours that blend into the canvas.
+
+**G. Workspace inspector**
+- Project Explorer tab for page/layer/component structure.
+- Properties tab for the selected node.
+- No-selection state should explain how to select a control.
+- Property groups should be understandable and should not show irrelevant fields for the selected component.
+
+### 17.8 Code view
+
+Code view should:
+- Identify the page/file being represented.
+- State whether code is read-only or editable.
+- Show syntax highlighting and readable line spacing.
+- Use a contrasting editor surface and text palette in both appearance modes.
+- Preserve the current project/page context.
+- Provide a clear Back to Designer action.
+- Display generation/validation warnings where available.
+
+If code is generated from the design model, keep the relationship explicit. Do not imply that arbitrary edits in a read-only code preview are saved back into the visual model.
+
+### 17.9 Preview mode
+
+Preview should:
+- Show the current page composition with project shell configuration.
+- Provide desktop/tablet/mobile or custom viewport options when supported.
+- Hide editor-only selection borders and toolbox UI.
+- Reflect current unsaved changes only if the preview explicitly indicates that it is previewing unsaved state.
+- Keep preview isolated from arbitrary code execution.
+- Show a useful empty state when no components have been added.
+
+---
+
+## 18. Theme, colour and visual quality rules
+
+### 18.1 Separate platform theme from project theme
+
+The platform Light/Dark/System setting controls the Oola UI Studio interface. Project design tokens control the application being created. The project preview must not accidentally inherit the Studio's dark or light colours unless the project theme explicitly references them.
+
+### 18.2 Semantic contrast roles
+
+Every surface must pair with a text role:
+- Main background → primary text.
+- Raised panel/card → primary text.
+- Muted surface → secondary text.
+- Input surface → readable input text and placeholder.
+- Selected/active control → selected text with sufficient contrast.
+- Disabled control → visibly disabled but still legible.
+- Canvas selection outline → visible against the canvas and component.
+- Code editor background → syntax palette designed for that background.
+
+Avoid using opacity alone to communicate hierarchy where it makes text unreadable. Do not set an entire page to a tinted accent colour. Accent colour should be reserved for primary actions, selected states, focus and small highlights.
+
+### 18.3 Theme regression matrix
+
+Verify each of these surfaces in Light, Dark and System modes:
+- Global header and navigation.
+- Projects list/cards.
+- Project wizard steps and form controls.
+- Template collection cards and live preview.
+- Application Shell Library catalogue/detail panel.
+- Page Designer main menu and toolbar.
+- Toolbox categories, search and component tiles.
+- Canvas, shell regions and selection outlines.
+- Project Explorer and Properties inspector.
+- Code view.
+- Account menu and dialogs.
+
+A page passes only when background, text, border, icon, input, selected, hover, focus and disabled states are all legible.
+
+### 18.4 Responsive and accessibility rules
+
+- Desktop is the primary visual editing target.
+- At smaller widths, collapse or drawer the toolbox and inspector rather than shrinking all three columns indefinitely.
+- Avoid horizontal overflow in global navigation and wizard content.
+- All icon-only buttons require accessible names and tooltips.
+- Menus support keyboard navigation, Escape and sensible focus restoration.
+- Use semantic headings and form labels.
+- Keep focus indicators visible in both themes.
+- Review contrast against WCAG 2.2 AA as the target.
+
+---
+
+## 19. UX acceptance scenarios
+
+1. A user changes Studio appearance to Light; the global header, toolbox, shell preview and Code view all become consistently light without dark fixed panels.
+2. A user changes Studio appearance to Dark; all text and controls remain readable and no light fixed panels remain unintentionally.
+3. A user chooses System; the platform follows the operating-system preference and responds when that preference changes.
+4. A user customizes a project's sidebar and content width; the live preview updates and the saved project retains those settings after reload.
+5. A normal Studio user can select a built-in shell and customize their project instance but cannot alter the platform definition.
+6. A platform administrator can reach the Application Shell Library through the main navigation.
+7. A user opens the Page Designer and can identify the menu, toolbar, mode selector, toolbox, canvas and inspector without overlapping controls.
+8. A user switches Designer → Code → Preview → Designer and retains the same page context.
+9. A user opens the account menu and can reach My Profile, Change Password, Change Profile Photo and Sign Out.
+10. A user can identify whether changes are saved, unsaved or failed to save.

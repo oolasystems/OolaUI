@@ -1,7 +1,13 @@
 import { useState, type FormEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { Brand } from '../../../components/Brand';
-import { PasswordInput } from '../../../components/PasswordInput';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Brand,
+  OolaButton,
+  OolaCheckbox,
+  OolaFormField,
+  OolaInput,
+  OolaPasswordInput,
+} from '../../../components';
 import { useAuth } from '../contexts/useAuth';
 import { ApiError } from '../../../shared/services/api-service';
 import { ROUTE_PATHS } from '../../../app/route-paths';
@@ -18,6 +24,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(false);
   const [message, setMessage] = useState('');
+  const verified = new URLSearchParams(location.search).get('verified') === '1';
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -57,53 +64,50 @@ export default function LoginPage() {
         <Brand />
         <h1>Welcome back</h1>
         <p className="muted">
-          Sign in to manage design tokens, themes and framework foundations.
+          Sign in to continue working on your projects, pages and design systems.
         </p>
 
         <form onSubmit={handleSubmit}>
-          <label htmlFor="login-email">Email address</label>
-          <input
-            id="login-email"
-            type="email"
-            autoComplete="username"
-            required
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            disabled={isSubmitting}
-          />
+          <OolaFormField label="Email address" htmlFor="login-email" required>
+            <OolaInput
+              id="login-email"
+              type="email"
+              autoComplete="username"
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              disabled={isSubmitting}
+            />
+          </OolaFormField>
 
-          <PasswordInput
+          <OolaPasswordInput
             id="login-password"
             label="Password"
             autoComplete="current-password"
             value={password}
-            onChange={setPassword}
+            onChange={(event) => setPassword(event.target.value)}
+            disabled={isSubmitting}
+            required
+          />
+
+          <OolaCheckbox
+            className="remember"
+            label="Remember me"
+            checked={remember}
+            onChange={(event) => setRemember(event.target.checked)}
             disabled={isSubmitting}
           />
 
-          <label className="remember">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(event) => setRemember(event.target.checked)}
-              disabled={isSubmitting}
-            />
-            Remember me
-          </label>
-
-          <button
-            className="button button-primary login-submit"
-            type="submit"
-            disabled={isSubmitting}
-          >
+          <OolaButton className="login-submit" type="submit" loading={isSubmitting}>
             {isSubmitting ? 'Signing in…' : 'Sign in to Studio'}
-          </button>
+          </OolaButton>
         </form>
 
         {message && <p className="form-notice" role="alert">{message}</p>}
 
+        {verified && <p className="form-notice" role="status">Your email has been verified. You can now sign in.</p>}
         <p className="login-foot">
-          Access is restricted to provisioned Studio users.
+          New to Oola UI? <Link to={ROUTE_PATHS.register}>Create an account</Link>
         </p>
       </section>
     </main>

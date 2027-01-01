@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Identity\IdentityUser;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,6 +15,49 @@ use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthController extends Controller
 {
+    /**
+     * Register a new Studio account and send its email verification notification.
+     */
+    public function register(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:identity_users,email'],
+            'password' => ['required', 'string', Password::min(8), 'confirmed'],
+        ]);
+
+        $user = IdentityUser::query()->create([
+            'name' => trim($validated['name']),
+            'email' => strtolower(trim($validated['email'])),
+            'password' => $validated['password'],
+        ]);
+
+        event(new Registered($user));
+
+        return response()->json([
+            'message' => 'Your account has been created. Please check your email and verify your address to activate your account.',
+        ], 201);
+    }
+
+    /**
+     * Verify an email address through a signed, expiring link sent by email.
+     */
+    public function verifyEmail(Request $request, int $id, string $hash)
+    {
+        abort_unless($request->hasValidSignature(), 403, 'This verification link is invalid or has expired.');
+
+        $user = IdentityUser::query()->findOrFail($id);
+        abort_unless(hash_equals(sha1($user->getEmailForVerification()), $hash), 403, 'This verification link is invalid.');
+
+        if (! $user->hasVerifiedEmail()) {
+            $user->markEmailAsVerified();
+        }
+
+        $frontend = rtrim((string) config('app.frontend_url', 'https://oolaui.oolasystems.com'), '/');
+
+        return redirect()->away($frontend.'/login?verified=1');
+    }
+
     /**
      * Authenticate an API client and issue a Sanctum personal access token.
      */
@@ -42,6 +86,12 @@ class AuthController extends Controller
             throw new \RuntimeException(
                 'The authentication provider must return an IdentityUser model.'
             );
+        }
+
+        if (! $user->hasVerifiedEmail()) {
+            throw ValidationException::withMessages([
+                'email' => ['Please verify your email address before signing in. Check your inbox for the activation link.'],
+            ]);
         }
 
         $token = $user->createToken('oolaui-api')->plainTextToken;

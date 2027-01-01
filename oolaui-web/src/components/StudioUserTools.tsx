@@ -5,6 +5,7 @@ import { authService } from "../shared/services/auth-service";
 import { useTheme } from "../contexts/ThemeProvider";
 import { ACCENT_PALETTES } from "../contexts/theme-constants";
 import { API_BASE_URL } from "../shared/services/api-service";
+import { PasswordInput } from "./PasswordInput";
 
 type ProfileDialog = "profile" | "password" | null;
 
@@ -558,40 +559,30 @@ export function StudioUserTools({
               </form>
             ) : (
               <form onSubmit={(event) => void submitPassword(event)}>
-                <label>
-                  Current password
-                  <input
-                    required
-                    type="password"
-                    autoComplete="current-password"
-                    value={currentPassword}
-                    onChange={(event) => setCurrentPassword(event.target.value)}
-                  />
-                </label>
-                <label>
-                  New password
-                  <input
-                    required
-                    minLength={8}
-                    type="password"
-                    autoComplete="new-password"
-                    value={newPassword}
-                    onChange={(event) => setNewPassword(event.target.value)}
-                  />
-                </label>
-                <label>
-                  Confirm new password
-                  <input
-                    required
-                    minLength={8}
-                    type="password"
-                    autoComplete="new-password"
-                    value={passwordConfirmation}
-                    onChange={(event) =>
-                      setPasswordConfirmation(event.target.value)
-                    }
-                  />
-                </label>
+                <PasswordInput
+                  id="account-current-password"
+                  label="Current password"
+                  autoComplete="current-password"
+                  value={currentPassword}
+                  onChange={setCurrentPassword}
+                  disabled={busy}
+                />
+                <PasswordInput
+                  id="account-new-password"
+                  label="New password"
+                  autoComplete="new-password"
+                  value={newPassword}
+                  onChange={setNewPassword}
+                  disabled={busy}
+                />
+                <PasswordInput
+                  id="account-password-confirmation"
+                  label="Confirm new password"
+                  autoComplete="new-password"
+                  value={passwordConfirmation}
+                  onChange={setPasswordConfirmation}
+                  disabled={busy}
+                />
                 <footer>
                   <button
                     type="button"

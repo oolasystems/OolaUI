@@ -1,6 +1,7 @@
 export const ROUTE_PATHS = {
   root: '/',
   login: '/login',
+  register: '/register',
   about: '/about',
   contact: '/contact',
   requestDemo: '/request-demo',

@@ -2,19 +2,20 @@
 
 namespace App\Models\Identity;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\IdentityUserFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
 #[Fillable(['name', 'email', 'password', 'avatar_path'])]
 #[Hidden(['password', 'remember_token', 'avatar_path'])]
-class IdentityUser extends Authenticatable
+class IdentityUser extends Authenticatable implements MustVerifyEmail
 {
     protected $table = 'identity_users';
 
@@ -27,7 +28,7 @@ class IdentityUser extends Authenticatable
             : null;
     }
     /** @use HasFactory<IdentityUserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, MustVerifyEmailTrait;
 
     protected static function newFactory(): Factory
     {

@@ -8,6 +8,7 @@ import { authService } from '../../../../shared/services/auth-service';
 vi.mock('../../../../shared/services/auth-service', () => ({
   authService: {
     login: vi.fn(),
+    register: vi.fn(),
     me: vi.fn(),
     logout: vi.fn(),
   },
@@ -30,7 +31,7 @@ describe('LoginPage', () => {
 
   it('renders accessible login fields and submit action', () => {
     renderLogin();
-    expect(screen.getByLabelText('Email address')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Email address/)).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sign in to Studio' })).toBeInTheDocument();
   });
@@ -39,7 +40,7 @@ describe('LoginPage', () => {
     loginMock.mockResolvedValue({ id: 1, name: 'Studio User', email: 'user@example.com' });
     renderLogin();
 
-    fireEvent.change(screen.getByLabelText('Email address'), {
+    fireEvent.change(screen.getByLabelText(/Email address/), {
       target: { value: 'user@example.com' },
     });
     fireEvent.change(screen.getByLabelText('Password'), {
@@ -62,7 +63,7 @@ describe('LoginPage', () => {
       email: ['The supplied credentials could not be verified.'],
     }));
     renderLogin();
-    fireEvent.change(screen.getByLabelText('Email address'), {
+    fireEvent.change(screen.getByLabelText(/Email address/), {
       target: { value: 'wrong@example.com' },
     });
     fireEvent.change(screen.getByLabelText('Password'), {

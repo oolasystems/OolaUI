@@ -2,6 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import PageDesignerPage from '../PageDesignerPage';
+import { AuthProvider } from '../../../../identity/contexts/AuthContext';
+import { ThemeProvider } from '../../../../../contexts/ThemeProvider';
 import { projectService } from '../../../../../shared/services/project-service';
 
 vi.mock('../../../../../shared/services/project-service', () => ({
@@ -10,10 +12,27 @@ vi.mock('../../../../../shared/services/project-service', () => ({
 
 const mockedProjectService = vi.mocked(projectService);
 
+function renderPageDesigner(initialEntry = '/studio/pages/new') {
+  return render(
+    <MemoryRouter initialEntries={[initialEntry]}>
+      <ThemeProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path="/studio/projects/:projectId/design" element={<PageDesignerPage />} />
+            <Route path="/studio/pages/new" element={<PageDesignerPage />} />
+          </Routes>
+        </AuthProvider>
+      </ThemeProvider>
+    </MemoryRouter>,
+  );
+}
+
 describe('PageDesignerPage', () => {
   beforeEach(() => vi.clearAllMocks());
+
   it('shows the design canvas and component toolbox', () => {
-    render(<PageDesignerPage />);
+    renderPageDesigner();
+
     expect(screen.getByText('Toolbox')).toBeInTheDocument();
     expect(screen.getByText(/content canvas is empty/i)).toBeInTheDocument();
   });
@@ -41,13 +60,7 @@ describe('PageDesignerPage', () => {
       },
     });
 
-    render(
-      <MemoryRouter initialEntries={['/studio/projects/42/design']}>
-        <Routes>
-          <Route path="/studio/projects/:projectId/design" element={<PageDesignerPage />} />
-        </Routes>
-      </MemoryRouter>,
-    );
+    renderPageDesigner('/studio/projects/42/design');
 
     expect(await screen.findByText('Project: Admissions Portal')).toBeInTheDocument();
     expect(screen.getByText('Left Sidebar')).toBeInTheDocument();
@@ -59,7 +72,7 @@ describe('PageDesignerPage', () => {
   });
 
   it('adds a heading block from the Basic toolbox category', () => {
-    render(<PageDesignerPage />);
+    renderPageDesigner();
 
     fireEvent.click(screen.getByRole('button', { name: 'Basic' }));
     fireEvent.click(screen.getByRole('button', { name: /Heading/ }));

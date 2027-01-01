@@ -17,6 +17,17 @@ interface MeApiResponse {
 }
 
 export const authService = {
+  async register(input: {
+    name: string;
+    email: string;
+    password: string;
+    password_confirmation: string;
+  }): Promise<string> {
+    const response = await api.post<{ message: string }>(endpoints.register, input);
+    return response.message;
+  },
+
+
   async login(credentials: LoginCredentials): Promise<User> {
     const response = await api.post<LoginApiResponse>(endpoints.login, credentials);
     const { user, token } = response.data ?? {};

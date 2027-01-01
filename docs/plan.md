@@ -1,10 +1,10 @@
 # Oola UI — Product and Delivery Plan
 
 **Document ID:** OUI-PLAN-001  
-**Version:** 1.1  
+**Version:** 1.2  
 **Owner:** Oola Systems  
 **Status:** Working delivery roadmap; completed items require evidence  
-**Last updated:** 30 December 2026
+**Last updated:** 1 January 2027
 
 ## 1. Purpose
 
@@ -309,3 +309,132 @@ For every feature:
 9. Update `product-checklist.md` and relevant design/architecture sections.
 
 Evidence should include test command, result, date, environment and commit/deployment reference. Avoid recording secrets, personal data or live tokens.
+---
+
+## 9. Expanded delivery workstreams and dependency detail
+
+### P1 extension — Account profile and security experience
+
+Deliver the complete authenticated account menu and profile workflows:
+- My Profile: retrieve and update permitted profile fields.
+- Change Password: current-password/re-authentication policy, validation, success/failure feedback and token policy.
+- Change Profile Photo: safe upload, preview, replacement, fallback avatar and removal if supported.
+- Sign Out: API token revocation and complete client-state cleanup.
+
+Exit criteria:
+- Menu items are visible only where applicable and every enabled action works.
+- API authorization prevents changing privileged fields.
+- Upload validation is enforced server-side.
+- Profile updates survive reload.
+- Tests cover success, validation, unauthorized access and failed upload.
+
+### P3 extension — Project and shell ownership
+
+Complete project workspace and shell data ownership:
+- Project CRUD and owner scoping.
+- Project edit mode preserves existing workspace and pages.
+- Project-level shell configuration is persisted separately from the selected shell definition.
+- Platform built-in shell definitions are protected from normal user modification.
+- Platform administration endpoints require explicit platform permissions.
+
+Exit criteria:
+- Cross-user project access tests fail safely.
+- Project shell changes survive reload.
+- Editing a project does not reset its existing shell unexpectedly.
+- Built-in definitions cannot be modified by project users.
+
+### P4 extension — End-to-end visual workspace
+
+Treat the Page Designer as a cohesive IDE rather than a collection of controls.
+
+Work packages:
+1. Global editor shell and consistent menu row.
+2. Complete editing toolbar with clear command grouping and disabled states.
+3. Right-aligned Designer/Code/Preview mode selector with icon and short label.
+4. Page context row and viewport controls.
+5. Searchable, categorized component toolbox.
+6. Canvas rendering and selection model.
+7. Project Explorer and Properties inspector synchronization.
+8. Page document schema and save/reopen.
+9. Code view contract and preview renderer.
+10. Undo/redo and revision recovery when implemented.
+
+Exit criteria:
+- Toolbar actions are present and have tested behavior.
+- Mode switching preserves page context.
+- Toolbox insertion creates valid document nodes.
+- Canvas selection and inspector selection stay synchronized.
+- Save/reopen produces the same document structure.
+- Theme and responsive regression matrix passes.
+
+### P4 extension — Template and Application Shell experiences
+
+Keep the three related experiences separate:
+- Template Customization: project-level shell composition.
+- Application Shell Library: platform-admin shell catalogue and definition management.
+- Page Designer Application Shell menu: access to the applicable shell action/library without duplicating the main navigation.
+
+Exit criteria:
+- User role determines access to the platform library.
+- Project customization never mutates built-in definitions.
+- Preview and saved shell configuration match.
+- Region constraints and responsive behavior are validated.
+
+### P5 extension — Platform appearance and project design themes
+
+Separate Studio appearance from design themes being authored:
+- Platform Light/Dark/System appearance.
+- Project token sets and design themes.
+- Shell preview and canvas rendering of project tokens.
+- Semantic CSS variables and theme-aware component states.
+
+Exit criteria:
+- All listed Studio screens pass the theme regression matrix.
+- No fixed dark/light islands remain.
+- Text, controls and focus indicators meet contrast targets.
+- Project theme changes do not unintentionally restyle Studio chrome.
+
+### P6 — Code view and frontend output
+
+Before claiming code generation:
+- Define the versioned page/component IR.
+- Specify how component registry schemas map to generated output.
+- Define code-view read-only/editable behavior.
+- Generate React + TypeScript output and assets.
+- Validate the output in a safe build environment.
+- Show file tree, diagnostics, diff and export.
+- Protect user edits during regeneration.
+
+Exit criteria remain those in Section 4. A static code sample or placeholder view is not a generator.
+
+---
+
+## 10. Release verification matrix
+
+Every release candidate should record the following separately:
+
+| Verification area | Minimum evidence |
+|---|---|
+| Static quality | ESLint, TypeScript check and production build output |
+| Automated tests | Backend and frontend test commands, totals and failures |
+| Identity | Login, current user, profile, password, photo and logout scenarios as enabled |
+| Project workspace | Create, list, edit, reopen and ownership checks |
+| Template/shell | Select, customize, save, reload and permission checks |
+| Page Designer | Insert, select, edit, switch modes, save/reopen and failure recovery |
+| Appearance | Light, Dark and System regression across all workspace screens |
+| Responsive | Desktop baseline plus tablet/mobile behavior |
+| Accessibility | Keyboard navigation, focus, labels and contrast |
+| Production | Deployed smoke tests, API origin, CORS and TLS |
+
+Do not use one successful page screenshot as evidence for the entire matrix.
+
+## 11. Recommended implementation order
+
+1. Audit current source against the product checklist and identify implemented API contracts.
+2. Fix platform theme consistency using semantic tokens, then verify every screen in the matrix.
+3. Complete profile menu actions and backend workflows.
+4. Complete project shell ownership and platform-admin boundaries.
+5. Stabilize Page Designer toolbar, modes, toolbox, canvas and inspector.
+6. Implement and verify page persistence and save recovery.
+7. Complete Code/Preview contracts and only then advance full code generation.
+8. Expand AI/import/connectors after the core design document and save lifecycle are stable.
