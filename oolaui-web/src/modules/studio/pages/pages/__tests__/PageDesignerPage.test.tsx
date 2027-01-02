@@ -5,12 +5,18 @@ import PageDesignerPage from '../PageDesignerPage';
 import { AuthProvider } from '../../../../identity/contexts/AuthContext';
 import { ThemeProvider } from '../../../../../contexts/ThemeProvider';
 import { projectService } from '../../../../../shared/services/project-service';
+import { pageService } from '../../../../../shared/services/page-service';
 
 vi.mock('../../../../../shared/services/project-service', () => ({
   projectService: { get: vi.fn() },
 }));
 
+vi.mock('../../../../../shared/services/page-service', () => ({
+  pageService: { get: vi.fn(), create: vi.fn(), update: vi.fn(), revisions: vi.fn(), remove: vi.fn(), list: vi.fn() },
+}));
+
 const mockedProjectService = vi.mocked(projectService);
+const mockedPageService = vi.mocked(pageService);
 
 function renderPageDesigner(initialEntry = '/studio/pages/new') {
   return render(
@@ -28,7 +34,10 @@ function renderPageDesigner(initialEntry = '/studio/pages/new') {
 }
 
 describe('PageDesignerPage', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockedPageService.create.mockResolvedValue({ data: { id: 101, project_id: 42, name: 'Untitled page', slug: 'untitled-page', content: { schema_version: 1, regions: ['content'], components: [] } } });
+  });
 
   it('shows the design canvas and component toolbox', () => {
     renderPageDesigner();
@@ -55,7 +64,6 @@ describe('PageDesignerPage', () => {
           show_breadcrumbs: true,
           show_page_title: true,
         },
-        workspace_path: 'workspaces/42/demo',
         status: 'active',
       },
     });
@@ -71,6 +79,21 @@ describe('PageDesignerPage', () => {
     expect(mockedProjectService.get).toHaveBeenCalledWith(42);
   });
 
+
+  it('persists a new page document to its project', async () => {
+    mockedProjectService.get.mockResolvedValue({
+      data: { id: 42, name: 'Admissions Portal', slug: 'admissions-portal', project_type: 'web', language: 'TypeScript', framework: 'React + Vite', tech_stack: [], status: 'active' },
+    });
+    renderPageDesigner('/studio/projects/42/design');
+    fireEvent.click((await screen.findAllByRole('button', { name: 'Save draft' }))[0]);
+    await screen.findByText('Saved to project');
+    expect(mockedPageService.create).toHaveBeenCalledWith(42, expect.objectContaining({
+      name: 'Untitled page',
+      slug: 'untitled-page',
+      content: expect.objectContaining({ schema_version: 1, components: [] }),
+    }));
+  });
+
   it('adds a heading block from the Basic toolbox category', () => {
     renderPageDesigner();
 
@@ -79,5 +102,12 @@ describe('PageDesignerPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Your heading' })).toBeInTheDocument();
     expect(screen.getByText('Properties')).toBeInTheDocument();
+  });
+
+  it('generates React JSX in Code mode', () => {
+    renderPageDesigner();
+    fireEvent.click(screen.getByRole('button', { name: 'Code' }));
+    expect(screen.getByText(/export default function UntitledPage/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy code' })).toBeInTheDocument();
   });
 });

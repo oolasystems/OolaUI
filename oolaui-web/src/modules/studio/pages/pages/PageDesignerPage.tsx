@@ -12,43 +12,16 @@ import { StudioUserTools } from "../../../../components/StudioUserTools";
 import { useAuth } from "../../../identity/contexts/useAuth";
 import { ROUTE_PATHS } from "../../../../app/route-paths";
 import { projectService } from "../../../../shared/services/project-service";
+import { pageService } from "../../../../shared/services/page-service";
+import type { Page, PageDocument } from "../../../../shared/types/page";
+import { DesignerToolbox } from "./components/DesignerToolbox";
+import { DesignerProjectExplorer } from "./components/DesignerProjectExplorer";
+import { generateReactPageCode } from "./code-generator";
+import { CONTROL_CATALOG, CONTROL_GROUPS, getControlDefinition, type ControlType } from "./control-catalog";
 import type {
   Project,
   ProjectTemplateRegions,
 } from "../../../../shared/types/project";
-
-type ControlType =
-  | "heading"
-  | "text"
-  | "button"
-  | "card"
-  | "image"
-  | "divider"
-  | "container"
-  | "row"
-  | "column"
-  | "input"
-  | "textarea"
-  | "select"
-  | "checkbox"
-  | "radio"
-  | "switch"
-  | "table"
-  | "list"
-  | "badge"
-  | "avatar"
-  | "alert"
-  | "progress"
-  | "spacer"
-  | "navbar"
-  | "tabs"
-  | "grid"
-  | "stack"
-  | "section"
-  | "hero"
-  | "stat"
-  | "chart"
-  | "video";
 
 type DesignControl = {
   id: number;
@@ -84,247 +57,10 @@ type DesignControl = {
   >;
 };
 
-type ToolDefinition = {
-  type: ControlType;
-  label: string;
-  icon: string;
-  group: string;
-  hint: string;
-};
-
-const toolbox: ToolDefinition[] = [
-  {
-    type: "container",
-    label: "Container",
-    icon: "▣",
-    group: "Layout",
-    hint: "Content container",
-  },
-  {
-    type: "row",
-    label: "Row",
-    icon: "▤",
-    group: "Layout",
-    hint: "Horizontal layout",
-  },
-  {
-    type: "column",
-    label: "Column",
-    icon: "▥",
-    group: "Layout",
-    hint: "Vertical layout",
-  },
-  {
-    type: "spacer",
-    label: "Spacer",
-    icon: "↕",
-    group: "Layout",
-    hint: "Flexible spacing",
-  },
-  {
-    type: "grid",
-    label: "Grid",
-    icon: "▦",
-    group: "Layout",
-    hint: "Responsive grid layout",
-  },
-  {
-    type: "stack",
-    label: "Stack",
-    icon: "▤",
-    group: "Layout",
-    hint: "Layered vertical layout",
-  },
-  {
-    type: "section",
-    label: "Section",
-    icon: "▱",
-    group: "Layout",
-    hint: "Full-width page section",
-  },
-  {
-    type: "heading",
-    label: "Heading",
-    icon: "Tᴛ",
-    group: "Basic",
-    hint: "Heading text",
-  },
-  {
-    type: "text",
-    label: "Text",
-    icon: "T",
-    group: "Basic",
-    hint: "Text paragraph",
-  },
-  {
-    type: "button",
-    label: "Button",
-    icon: "▭",
-    group: "Basic",
-    hint: "Action button",
-  },
-  {
-    type: "card",
-    label: "Card",
-    icon: "▱",
-    group: "Basic",
-    hint: "Content card",
-  },
-  {
-    type: "image",
-    label: "Image",
-    icon: "▧",
-    group: "Basic",
-    hint: "Image placeholder",
-  },
-  {
-    type: "divider",
-    label: "Divider",
-    icon: "―",
-    group: "Basic",
-    hint: "Horizontal separator",
-  },
-  {
-    type: "hero",
-    label: "Hero section",
-    icon: "✦",
-    group: "Basic",
-    hint: "Headline and call to action",
-  },
-  {
-    type: "input",
-    label: "Text field",
-    icon: "▤",
-    group: "Inputs",
-    hint: "Single-line input",
-  },
-  {
-    type: "textarea",
-    label: "Text area",
-    icon: "▥",
-    group: "Inputs",
-    hint: "Multi-line input",
-  },
-  {
-    type: "select",
-    label: "Dropdown",
-    icon: "▾",
-    group: "Inputs",
-    hint: "Selection field",
-  },
-  {
-    type: "checkbox",
-    label: "Checkbox",
-    icon: "☑",
-    group: "Inputs",
-    hint: "Boolean option",
-  },
-  {
-    type: "radio",
-    label: "Radio",
-    icon: "◉",
-    group: "Inputs",
-    hint: "Single choice",
-  },
-  {
-    type: "switch",
-    label: "Switch",
-    icon: "◉",
-    group: "Inputs",
-    hint: "Toggle option",
-  },
-  {
-    type: "table",
-    label: "Table",
-    icon: "▦",
-    group: "Data",
-    hint: "Tabular data",
-  },
-  {
-    type: "list",
-    label: "List",
-    icon: "☷",
-    group: "Data",
-    hint: "Repeating list",
-  },
-  {
-    type: "stat",
-    label: "Statistic",
-    icon: "↗",
-    group: "Data",
-    hint: "KPI or metric card",
-  },
-  {
-    type: "chart",
-    label: "Chart",
-    icon: "▥",
-    group: "Data",
-    hint: "Chart placeholder",
-  },
-  {
-    type: "navbar",
-    label: "Navigation",
-    icon: "☰",
-    group: "Navigation",
-    hint: "Navigation bar",
-  },
-  {
-    type: "tabs",
-    label: "Tabs",
-    icon: "▤",
-    group: "Navigation",
-    hint: "Tabbed navigation",
-  },
-  {
-    type: "video",
-    label: "Video",
-    icon: "▶",
-    group: "Media",
-    hint: "Video embed placeholder",
-  },
-  {
-    type: "badge",
-    label: "Badge",
-    icon: "⬟",
-    group: "Data",
-    hint: "Status label",
-  },
-  {
-    type: "avatar",
-    label: "Avatar",
-    icon: "◉",
-    group: "Data",
-    hint: "User image placeholder",
-  },
-  {
-    type: "alert",
-    label: "Alert",
-    icon: "ⓘ",
-    group: "Feedback",
-    hint: "Message or notice",
-  },
-  {
-    type: "progress",
-    label: "Progress",
-    icon: "▰",
-    group: "Feedback",
-    hint: "Progress indicator",
-  },
-];
-
-const groups = [
-  "Layout",
-  "Basic",
-  "Inputs",
-  "Navigation",
-  "Data",
-  "Media",
-  "Feedback",
-  "Advanced",
-  "Custom",
-];
+const toolbox = CONTROL_CATALOG;
+const groups = [...CONTROL_GROUPS];
 const initialControl = (id: number, type: ControlType): DesignControl => {
-  const item = toolbox.find((tool) => tool.type === type);
+  const item = getControlDefinition(type);
   const labels: Record<ControlType, string> = {
     heading: "Your heading",
     text: "Add your content here.",
@@ -431,14 +167,17 @@ const IconButton = ({
 );
 
 export default function PageDesignerPage() {
-  const { projectId } = useParams();
+  const { projectId, pageId } = useParams();
   const { user } = useAuth();
   const [clipboardControl, setClipboardControl] = useState<DesignControl | null>(null);
   const [project, setProject] = useState<Project | null>(null);
+  const [currentPageId, setCurrentPageId] = useState<number | string | null>(pageId ?? null);
+  const [saveError, setSaveError] = useState("");
   const [projectLoading, setProjectLoading] = useState(Boolean(projectId));
   const [projectError, setProjectError] = useState("");
   const nextId = useRef(0);
   const [pageName, setPageName] = useState("Untitled page");
+  const [pageRegions, setPageRegions] = useState<ProjectTemplateRegions[]>(["header", "left_sidebar", "content", "footer"]);
   const [controls, setControls] = useState<DesignControl[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [activeGroup, setActiveGroup] = useState("Layout");
@@ -474,7 +213,10 @@ export default function PageDesignerPage() {
     async function loadProject() {
       try {
         const result = await projectService.get(Number(projectId));
-        if (!cancelled) setProject(result.data);
+        if (!cancelled) {
+          setProject(result.data);
+          setPageRegions((result.data.shell_layout?.regions ?? ["header", "left_sidebar", "content", "footer"]) as ProjectTemplateRegions[]);
+        }
       } catch (error) {
         if (!cancelled)
           setProjectError(
@@ -492,12 +234,25 @@ export default function PageDesignerPage() {
     };
   }, [projectId]);
 
-  const shellRegions = (project?.shell_layout?.regions ?? [
-    "header",
-    "left_sidebar",
-    "content",
-    "footer",
-  ]) as ProjectTemplateRegions[];
+  useEffect(() => {
+    if (!pageId) return;
+    let cancelled = false;
+    void pageService.get(pageId).then(({ data }: { data: Page }) => {
+      if (cancelled) return;
+      setCurrentPageId(data.id);
+      setPageName(data.name);
+      if (Array.isArray(data.content?.regions)) setPageRegions(data.content.regions as ProjectTemplateRegions[]);
+      const loaded = Array.isArray(data.content?.components) ? data.content.components as DesignControl[] : [];
+      setControls(loaded);
+      nextId.current = Math.max(0, ...loaded.map((item) => Number(item.id) || 0));
+      setHistory([]); setFuture([]); setSaved(true);
+    }).catch((error: unknown) => {
+      if (!cancelled) setSaveError(error instanceof Error ? error.message : "Unable to load page.");
+    });
+    return () => { cancelled = true; };
+  }, [pageId]);
+
+  const shellRegions = (project?.shell_layout?.regions ?? pageRegions) as ProjectTemplateRegions[];
   const hasRegion = (region: ProjectTemplateRegions) =>
     shellRegions.includes(region);
   const selected =
@@ -585,17 +340,32 @@ export default function PageDesignerPage() {
     setFuture((items) => items.slice(1));
     setSaved(false);
   };
-  const saveDraft = () => {
-    const draft = {
-      version: 1,
-      pageName,
-      controls,
-      updatedAt: new Date().toISOString(),
-    };
-    window.localStorage.setItem(
-      "oolaui-page-designer-draft",
-      JSON.stringify(draft),
-    );
+  const saveDraft = async () => {
+    setSaveError("");
+    const content = {
+      schema_version: 1 as const,
+      regions: shellRegions,
+      components: controls,
+    } as PageDocument;
+    if (currentPageId || projectId) {
+      try {
+        const slug = pageName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "untitled-page";
+        if (currentPageId) {
+          await pageService.update(currentPageId, { name: pageName, slug, content });
+        } else {
+          const result = await pageService.create(Number(projectId), { name: pageName, slug, content });
+          setCurrentPageId(result.data.id);
+          window.history.replaceState(null, "", `/studio/pages/${result.data.id}`);
+        }
+        setSaved(true);
+      } catch (error) {
+        setSaveError(error instanceof Error ? error.message : "Unable to save page.");
+        setSaved(false);
+      }
+      return;
+    }
+    const draft = { version: 1, pageName, controls, updatedAt: new Date().toISOString() };
+    window.localStorage.setItem("oolaui-page-designer-draft", JSON.stringify(draft));
     setSaved(true);
   };
   const duplicateSelected = () => {
@@ -661,12 +431,14 @@ export default function PageDesignerPage() {
   const selectedTool = selected
     ? toolbox.find((tool) => tool.type === selected.type)
     : undefined;
-  const generatedMarkup = controls
-    .map(
-      (control) =>
-        `  <${control.type} name="${control.name}" text="${control.text.replaceAll('"', '\\"')}" />`,
-    )
-    .join("\n");
+  const generatedCode = generateReactPageCode(pageName, controls);
+  const copyGeneratedCode = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedCode);
+    } catch {
+      setSaveError("Unable to copy code. Check clipboard permissions.");
+    }
+  };
 
   if (projectLoading)
     return (
@@ -737,9 +509,9 @@ export default function PageDesignerPage() {
           <StudioUserTools />
           <IconButton label="Undo" onClick={undo} disabled={!history.length}>↶</IconButton>
           <IconButton label="Redo" onClick={redo} disabled={!future.length}>↷</IconButton>
-          <span className={`ide-save-state ${saved ? "is-saved" : ""}`}>{saved ? "Saved locally" : "Unsaved changes"}</span>
+          <span className={`ide-save-state ${saved ? "is-saved" : ""}`}>{saved ? (currentPageId || projectId ? "Saved to project" : "Saved locally") : "Unsaved changes"}</span>{saveError && <span role="alert" className="ide-save-error">{saveError}</span>}
           <button className="ide-preview-button" type="button" onClick={() => setPreviewMode((value) => !value)}>{previewMode ? "Exit preview" : "Preview"}</button>
-          <button className="ide-save-button" type="button" onClick={saveDraft}>Save draft</button>
+          <button className="ide-save-button" type="button" onClick={() => void saveDraft()}>Save draft</button>
         </div>
       </header>
 
@@ -747,7 +519,7 @@ export default function PageDesignerPage() {
         <div className="ide-command-group">
           <button type="button" title="New page" aria-label="New page" onClick={() => { setPageName("Untitled page"); commit([]); setSelectedId(null); }}>＋</button>
           <button type="button" title="Open saved draft" aria-label="Open saved draft" onClick={openDraft}>▱</button>
-          <button type="button" title="Save draft" aria-label="Save draft" onClick={saveDraft}>▣</button>
+          <button type="button" title="Save draft" aria-label="Save draft" onClick={() => void saveDraft()}>▣</button>
         </div>
         <span className="ide-commandbar-separator" />
         <div className="ide-command-group">
@@ -840,92 +612,37 @@ export default function PageDesignerPage() {
               <b>{pageName || "Untitled page"}.tsx</b>
               <small>Generated component structure · read-only preview</small>
             </div>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => setWorkspaceMode("design")}
-            >
-              Back to Designer
-            </button>
+            <div className="ide-code-actions">
+              <button type="button" className="btn" onClick={() => void copyGeneratedCode()}>
+                Copy code
+              </button>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setWorkspaceMode("design")}
+              >
+                Back to Designer
+              </button>
+            </div>
           </header>
-          <pre>{`export default function ${pageName.replace(/[^a-zA-Z0-9]/g, "") || "Page"}() {\n  return (\n    <main>\n${generatedMarkup || "      {/* Add components from the toolbox to begin. */}"}\n    </main>\n  );\n}`}</pre>
+          <pre>{generatedCode}</pre>
         </section>
       ) : (
         <main
           className={`ide-workspace ${!showLeft ? "left-collapsed" : ""} ${!showRight ? "right-collapsed" : ""}`}
         >
           {showLeft && (
-            <aside className="ide-panel ide-toolbox-panel">
-              <div className="ide-panel-heading">
-                <div>
-                  <b>Toolbox</b>
-                  <small>Drag or click to add</small>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowLeft(false)}
-                  aria-label="Hide toolbox"
-                >
-                  ‹
-                </button>
-              </div>
-              <label className="ide-search">
-                <span>⌕</span>
-                <input
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search controls..."
-                  aria-label="Search controls"
-                />
-              </label>
-              {!search && (
-                <div className="ide-tool-categories">
-                  {groups.map((group) => (
-                    <button
-                      key={group}
-                      type="button"
-                      className={activeGroup === group ? "active" : ""}
-                      onClick={() => setActiveGroup(group)}
-                    >
-                      {group}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <div className="ide-tool-grid">
-                {filteredTools.length ? (
-                  filteredTools.map((tool) => (
-                    <button
-                      key={tool.type}
-                      type="button"
-                      className="ide-tool"
-                      draggable
-                      onDragStart={(event) => {
-                        event.dataTransfer.setData(
-                          "application/oola-control",
-                          tool.type,
-                        );
-                        event.dataTransfer.effectAllowed = "copy";
-                      }}
-                      onClick={() => addControl(tool.type)}
-                      title={tool.hint}
-                    >
-                      <span>{tool.icon}</span>
-                      <small>{tool.label}</small>
-                    </button>
-                  ))
-                ) : (
-                  <p className="ide-muted">
-                    No matching controls. Custom controls can be registered in
-                    the component registry.
-                  </p>
-                )}
-              </div>
-              <div className="ide-panel-foot">
-                <span>✦</span> Visual component library{" "}
-                <small>{toolbox.length} components</small>
-              </div>
-            </aside>
+            <DesignerToolbox
+              tools={filteredTools}
+              totalCount={toolbox.length}
+              groups={groups}
+              activeGroup={activeGroup}
+              search={search}
+              onSearchChange={setSearch}
+              onGroupChange={setActiveGroup}
+              onAdd={addControl}
+              onHide={() => setShowLeft(false)}
+            />
           )}
 
           <section className="ide-canvas-workspace">
@@ -1169,46 +886,17 @@ export default function PageDesignerPage() {
                 </button>
               </div>
               {rightTab === "explorer" ? (
-                <div className="ide-explorer">
-                  <div className="ide-tree-title">
-                    ▾ PAGES{" "}
-                    <button
-                      type="button"
-                      onClick={() => setPageName("New page")}
-                    >
-                      ＋
-                    </button>
-                  </div>
-                  <div className="ide-tree-item active">
-                    ▣ {pageName || "Untitled page"}
-                  </div>
-                  <div className="ide-tree-title">
-                    ▾ COMPONENTS ({controls.length})
-                  </div>
-                  {controls.length === 0 ? (
-                    <p className="ide-muted">No components yet.</p>
-                  ) : (
-                    controls.map((control) => (
-                      <button
-                        type="button"
-                        key={control.id}
-                        className={`ide-tree-item ${selectedId === control.id ? "active" : ""}`}
-                        onClick={() => {
-                          setSelectedId(control.id);
-                          setRightTab("properties");
-                        }}
-                      >
-                        <span>
-                          {
-                            toolbox.find((tool) => tool.type === control.type)
-                              ?.icon
-                          }
-                        </span>
-                        {control.name}
-                      </button>
-                    ))
-                  )}
-                </div>
+                <DesignerProjectExplorer
+                  pageName={pageName}
+                  controls={controls}
+                  selectedId={selectedId}
+                  onPageNameChange={setPageName}
+                  onSelect={(id) => {
+                    setSelectedId(id);
+                    setRightTab("properties");
+                  }}
+                  getToolIcon={(type) => getControlDefinition(type)?.icon ?? "◈"}
+                />
               ) : (
                 <div className="ide-properties">
                   {!selected ? (

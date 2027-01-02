@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('identity_users')->cascadeOnDelete();
             $table->foreignId('template_id')->nullable()->constrained('studio_templates')->nullOnDelete();
+            $table->foreignId('application_shell_id')->nullable()->constrained('studio_application_shells')->nullOnDelete();
             $table->string('name', 120);
             $table->string('slug', 140);
             $table->string('project_type', 30)->default('web');

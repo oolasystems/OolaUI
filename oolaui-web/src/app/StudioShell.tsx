@@ -5,12 +5,14 @@ import { Brand } from "../components/Brand";
 import { ROUTE_PATHS } from "./route-paths";
 import { StudioUserTools } from "../components/StudioUserTools";
 import ThemeSettingsPanel from "../shared/layout/ThemeSettingsPanel";
+import { useAuth } from "../modules/identity/contexts/useAuth";
 
 type OpenMenu = "appearance" | "help" | "notifications" | null;
 
 export default function StudioShell() {
 
   const location = useLocation();
+  const { user } = useAuth();
 
   const isDesigner = location.pathname.includes("/design") || location.pathname.includes("/pages");
   const isAdmin = location.pathname.includes("/admin/");
@@ -43,6 +45,7 @@ export default function StudioShell() {
           <Link className={location.pathname.startsWith(ROUTE_PATHS.studio.projects) ? "active" : ""} to={ROUTE_PATHS.studio.projects}>Projects</Link>
           <Link className={location.pathname.startsWith(ROUTE_PATHS.studio.templates) ? "active" : ""} to={ROUTE_PATHS.studio.templates}>Templates</Link>
           <Link className={location.pathname.startsWith(ROUTE_PATHS.studio.tokens) ? "active" : ""} to={ROUTE_PATHS.studio.tokens}>Design Tokens</Link>
+          <Link className={location.pathname.startsWith("/studio/components") ? "active" : ""} to="/studio/components">Controls</Link>
           <Link className={location.pathname.startsWith(ROUTE_PATHS.studio.shellLibrary) ? "active" : ""} to={ROUTE_PATHS.studio.shellLibrary}>OolaUI Admin</Link>
         </nav>
         <div className="studio-header-actions" ref={actionsRef}>
@@ -77,7 +80,9 @@ export default function StudioShell() {
           <Link to={ROUTE_PATHS.studio.projects}>▱ <span>Projects</span></Link>
           <Link to={ROUTE_PATHS.studio.templates}>▦ <span>Templates</span></Link>
           <Link to={ROUTE_PATHS.studio.tokens}>◇ <span>Design Tokens</span></Link>
+          <Link to="/studio/components">▦ <span>Controls Library</span></Link>
           <Link to={ROUTE_PATHS.studio.shellLibrary}>⬡ <span>Application Shells</span></Link>
+          {user?.roles?.includes("platform-admin") && <Link to={ROUTE_PATHS.studio.platformAccess}>⚿ <span>Platform Access</span></Link>}
         </aside>}
         <main className="studio-shell"><Outlet /></main>
       </div>

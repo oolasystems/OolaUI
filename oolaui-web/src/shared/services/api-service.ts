@@ -74,6 +74,5 @@ export const endpoints = {
   password: '/api/v1/auth/password',
   profilePhoto: '/api/v1/auth/profile/photo',
   templates: '/api/v1/templates',
-  pages: '/api/v1/pages',
   tokenSets: '/api/v1/design-token-sets',
 };

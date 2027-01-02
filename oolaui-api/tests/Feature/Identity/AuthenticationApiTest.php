@@ -40,6 +40,23 @@ class AuthenticationApiTest extends TestCase
             ->assertJsonPath('data.user.email', $user->email);
     }
 
+    public function test_login_issues_a_bearer_token_with_a_configured_expiry(): void
+    {
+        config(['sanctum.personal_access_token_expiration_days' => 30]);
+        $user = IdentityUser::factory()->create([
+            'email' => 'expiry@example.com',
+            'password' => 'secret-password',
+        ]);
+
+        $this->postJson('/api/v1/auth/login', [
+            'email' => $user->email, 'password' => 'secret-password',
+        ])->assertOk()->assertJsonPath('data.token_type', 'Bearer');
+
+        $token = $user->tokens()->latest('id')->firstOrFail();
+        $this->assertNotNull($token->expires_at);
+        $this->assertTrue($token->expires_at->between(now()->addDays(29), now()->addDays(31)));
+    }
+
     public function test_invalid_credentials_are_rejected(): void
     {
         IdentityUser::factory()->create([

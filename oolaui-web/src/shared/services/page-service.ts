@@ -1,26 +1,27 @@
-import { api, endpoints } from './api-service';
+import { api } from './api-service';
 import type { ApiCollection } from '../types/api';
 import type { CreatePageInput, Page, UpdatePageInput } from '../types/page';
 
-const resource = (id: Page['id']) => `${endpoints.pages}/${id}`;
+const projectPages = (projectId: number | string) => `/api/v1/projects/${projectId}/pages`;
+const resource = (id: Page['id']) => `/api/v1/pages/${id}`;
 
 export const pageService = {
-  list(params: { page?: number; search?: string; status?: Page['status'] } = {}): Promise<ApiCollection<Page>> {
+  list(projectId: number | string, params: { page?: number } = {}): Promise<ApiCollection<Page>> {
     const query = new URLSearchParams();
     if (params.page) query.set('page', String(params.page));
-    if (params.search) query.set('search', params.search);
-    if (params.status) query.set('status', params.status);
-    const suffix = query.size ? `?${query.toString()}` : '';
-    return api.get(`${endpoints.pages}${suffix}`);
+    return api.get(`${projectPages(projectId)}${query.size ? `?${query.toString()}` : ''}`);
   },
   get(id: Page['id']): Promise<{ data: Page }> {
     return api.get(resource(id));
   },
-  create(input: CreatePageInput): Promise<{ data: Page }> {
-    return api.post(endpoints.pages, input);
+  create(projectId: number | string, input: CreatePageInput): Promise<{ data: Page }> {
+    return api.post(projectPages(projectId), input);
   },
   update(id: Page['id'], input: UpdatePageInput): Promise<{ data: Page }> {
     return api.put(resource(id), input);
+  },
+  revisions(id: Page['id']): Promise<{ data: Array<{ id: number; revision_number: number; created_at: string }> }> {
+    return api.get(`${resource(id)}/revisions`);
   },
   remove(id: Page['id']): Promise<void> {
     return api.delete(resource(id));

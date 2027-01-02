@@ -1,32 +1,38 @@
 import type { IdentifiedEntity } from './api';
 
-export type PageStatus = 'draft' | 'published' | 'archived';
+export type PageRegion = 'header' | 'left_sidebar' | 'content' | 'right_sidebar' | 'footer';
 
-export interface PageBlock {
-  id: string;
+export interface PageComponentDocument {
+  id: string | number;
   type: string;
+  name?: string;
   text?: string;
-  body?: string;
-  settings?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+export interface PageDocument {
+  schema_version: 1;
+  regions: PageRegion[];
+  components: PageComponentDocument[];
+  [key: string]: unknown;
 }
 
 export interface Page extends IdentifiedEntity {
-  title: string;
+  project_id: number;
+  name: string;
   slug: string;
   description?: string | null;
-  status: PageStatus;
-  template_id?: number | string | null;
-  content?: PageBlock[] | Record<string, unknown>;
-  published_at?: string | null;
+  template_id?: number | null;
+  content: PageDocument;
+  created_by?: number | null;
 }
 
 export interface CreatePageInput {
-  title: string;
-  slug?: string;
-  description?: string;
-  template_id?: number | string;
-  content?: Page['content'];
-  status?: PageStatus;
+  name: string;
+  slug: string;
+  description?: string | null;
+  template_id?: number | null;
+  content: PageDocument;
 }
 
 export type UpdatePageInput = Partial<CreatePageInput>;

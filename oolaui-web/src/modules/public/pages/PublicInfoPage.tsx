@@ -1,5 +1,13 @@
 import { useState } from "react";
 import { Brand } from "../../../components/Brand";
+import {
+  OolaAlert,
+  OolaButton,
+  OolaCard,
+  OolaFormField,
+  OolaInput,
+  OolaTextarea,
+} from "../../../components";
 export default function PublicInfoPage({
   kind,
 }: {
@@ -38,16 +46,18 @@ export default function PublicInfoPage({
         <h1>{title}</h1>
         <p className="lead">{intro}</p>
         {kind === "about" ? (
-          <div className="info-panel">
-            <h2>Design visually. Generate intelligently.</h2>
-            <p>
-              Oola UI brings page composition, reusable templates, design tokens
-              and code generation into one connected workspace.
-            </p>
-            <a className="button button-primary" href="/studio/tokens">
-              Explore Studio →
-            </a>
-          </div>
+          <OolaCard
+            className="info-panel"
+            title="Design visually. Generate intelligently."
+            description="Oola UI brings page composition, reusable templates, design tokens and code generation into one connected workspace."
+            actions={
+              <OolaButton onClick={() => window.location.assign("/studio/tokens")}>
+                Explore Studio →
+              </OolaButton>
+            }
+          >
+            <p>Explore the tools that help teams establish consistent, reusable application foundations.</p>
+          </OolaCard>
         ) : (
           <form
             className="info-form"
@@ -56,34 +66,29 @@ export default function PublicInfoPage({
               setSubmitted(true);
             }}
           >
-            <label className="field">
-              <span>Your name</span>
-              <input required />
-            </label>
-            <label className="field">
-              <span>Work email</span>
-              <input type="email" required />
-            </label>
-            <label className="field">
-              <span>Organization</span>
-              <input />
-            </label>
-            <label className="field">
-              <span>
-                {kind === "demo"
-                  ? "What would you like to explore?"
-                  : "How can we help?"}
-              </span>
-              <textarea required />
-            </label>
-            <button className="button button-primary">
+            <OolaFormField label="Your name" htmlFor="public-name" required>
+              <OolaInput id="public-name" name="name" autoComplete="name" required />
+            </OolaFormField>
+            <OolaFormField label="Work email" htmlFor="public-email" required>
+              <OolaInput id="public-email" name="email" type="email" autoComplete="email" required />
+            </OolaFormField>
+            <OolaFormField label="Organization" htmlFor="public-organization">
+              <OolaInput id="public-organization" name="organization" autoComplete="organization" />
+            </OolaFormField>
+            <OolaFormField
+              label={kind === "demo" ? "What would you like to explore?" : "How can we help?"}
+              htmlFor="public-message"
+              required
+            >
+              <OolaTextarea id="public-message" name="message" rows={5} required />
+            </OolaFormField>
+            <OolaButton type="submit">
               {kind === "demo" ? "Request demo" : "Send enquiry"}
-            </button>
+            </OolaButton>
             {submitted && (
-              <p className="form-notice" role="status">
-                Thank you. The form interface is ready; submission will be
-                enabled when the Laravel enquiry API is connected.
-              </p>
+              <OolaAlert variant="info" className="form-notice">
+                Thank you. The form interface is ready; submission will be enabled when the Laravel enquiry API is connected.
+              </OolaAlert>
             )}
           </form>
         )}

@@ -11,6 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Laravel\Sanctum\HasApiTokens;
 
 #[Fillable(['name', 'email', 'password', 'avatar_path'])]
@@ -19,7 +20,7 @@ class IdentityUser extends Authenticatable implements MustVerifyEmail
 {
     protected $table = 'identity_users';
 
-    protected $appends = ['avatar_url'];
+    protected $appends = ['avatar_url', 'roles', 'permissions'];
 
     public function getAvatarUrlAttribute(): ?string
     {
@@ -27,6 +28,37 @@ class IdentityUser extends Authenticatable implements MustVerifyEmail
             ? \Illuminate\Support\Facades\Storage::disk('public')->url($this->avatar_path)
             : null;
     }
+
+    public function assignedRoles(): BelongsToMany
+    {
+        return $this->belongsToMany(IdentityRole::class, 'identity_role_user', 'user_id', 'role_id')->withTimestamps();
+    }
+
+    public function getRolesAttribute(): array
+    {
+        return $this->assignedRoles()->pluck('name')->all();
+    }
+
+    public function getPermissionsAttribute(): array
+    {
+        return IdentityPermission::query()
+            ->whereHas('roles.users', fn ($query) => $query->where('identity_users.id', $this->getKey()))
+            ->pluck('name')->all();
+    }
+
+    public function hasRole(string $role): bool
+    {
+        return $this->assignedRoles()->where('name', $role)->exists();
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        return IdentityPermission::query()
+            ->where('name', $permission)
+            ->whereHas('roles.users', fn ($query) => $query->where('identity_users.id', $this->getKey()))
+            ->exists();
+    }
+
     /** @use HasFactory<IdentityUserFactory> */
     use HasApiTokens, HasFactory, Notifiable, MustVerifyEmailTrait;
 

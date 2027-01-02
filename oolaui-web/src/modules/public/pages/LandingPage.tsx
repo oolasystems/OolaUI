@@ -1,4 +1,5 @@
 import { Brand } from "../../../components/Brand";
+import { OolaBadge, OolaButton } from "../../../components";
 
 function StudioPreview() {
   return (
@@ -12,7 +13,7 @@ function StudioPreview() {
             <i />
           </div>
           <span>Oola UI Studio / My Workspace</span>
-          <span className="preview-status">● Live preview</span>
+          <OolaBadge className="preview-status" variant="success" size="sm">Live preview</OolaBadge>
         </div>
         <div className="studio-body">
           <aside className="studio-tools">
@@ -89,12 +90,12 @@ export default function LandingPage() {
             </a>
           </nav>
           <div className="nav-actions">
-            <a className="button button-secondary" href="/login">
+            <OolaButton variant="secondary" size="sm" onClick={() => window.location.assign("/login")}>
               Sign In
-            </a>
-            <a className="button button-primary" href="/register">
+            </OolaButton>
+            <OolaButton variant="primary" size="sm" onClick={() => window.location.assign("/register")}>
               Start Free →
-            </a>
+            </OolaButton>
           </div>
         </div>
       </header>
@@ -117,18 +118,12 @@ export default function LandingPage() {
                 generation is part of the product roadmap.
               </p>
               <div className="hero-actions">
-                <a
-                  className="button button-primary button-large"
-                  href="/register"
-                >
+                <OolaButton size="lg" onClick={() => window.location.assign("/register")}>
                   Start Creating Free →
-                </a>
-                <a
-                  className="button button-secondary button-large"
-                  href="/request-demo"
-                >
+                </OolaButton>
+                <OolaButton variant="secondary" size="lg" onClick={() => window.location.assign("/request-demo")}>
                   Request a Demo
-                </a>
+                </OolaButton>
               </div>
               <div className="hero-assurance">
                 <b>Design visually. Generate intelligently.</b>
@@ -242,18 +237,12 @@ export default function LandingPage() {
               <p>Explore the Oola UI Studio workspace and its visual design foundations.</p>
             </div>
             <div className="closing-actions">
-              <a
-                className="button button-primary button-large"
-                href="/register"
-              >
+              <OolaButton size="lg" onClick={() => window.location.assign("/register")}>
                 Start Creating Free →
-              </a>
-              <a
-                className="button button-secondary button-large"
-                href="/request-demo"
-              >
+              </OolaButton>
+              <OolaButton variant="secondary" size="lg" onClick={() => window.location.assign("/request-demo")}>
                 Request a Demo
-              </a>
+              </OolaButton>
             </div>
           </div>
         </section>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Identity\IdentityUser;
+use App\Models\Identity\IdentityRole;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -31,6 +32,11 @@ class AuthController extends Controller
             'email' => strtolower(trim($validated['email'])),
             'password' => $validated['password'],
         ]);
+
+        $defaultRole = IdentityRole::query()->where('name', 'studio-user')->first();
+        if ($defaultRole) {
+            $user->assignedRoles()->syncWithoutDetaching([$defaultRole->getKey()]);
+        }
 
         event(new Registered($user));
 
@@ -94,7 +100,12 @@ class AuthController extends Controller
             ]);
         }
 
-        $token = $user->createToken('oolaui-api')->plainTextToken;
+        $tokenExpirationDays = max(1, (int) config('sanctum.personal_access_token_expiration_days', 30));
+        $token = $user->createToken(
+            'oolaui-api',
+            ['*'],
+            now()->addDays($tokenExpirationDays),
+        )->plainTextToken;
 
         return response()->json([
             'message' => 'Authenticated successfully.',

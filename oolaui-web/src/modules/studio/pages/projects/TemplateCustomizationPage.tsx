@@ -1,9 +1,11 @@
 
 import { useEffect, useState } from "react";
+import { OolaAlert, OolaButton, OolaCard, OolaCheckbox, OolaDropdown } from "../../../../components";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ROUTE_PATHS } from "../../../../app/route-paths";
 import { projectService } from "../../../../shared/services/project-service";
 import { templateService } from "../../../../shared/services/template-service";
+import TemplateLayoutPreview from "../../../../shared/components/TemplateLayoutPreview";
 import type { Project } from "../../../../shared/types/project";
 import type {
   Template,
@@ -172,9 +174,9 @@ export default function TemplateCustomizationPage() {
       <section className="panel project-empty">
         <h2>Project unavailable</h2>
         <p>{error || "The requested project could not be found."}</p>
-        <Link className="btn" to={ROUTE_PATHS.studio.projects}>
+        <OolaButton variant="outline" onClick={() => navigate(ROUTE_PATHS.studio.projects)}>
           Back to projects
-        </Link>
+        </OolaButton>
       </section>
     );
   }
@@ -192,44 +194,28 @@ export default function TemplateCustomizationPage() {
         </div>
 
         <div className="actions">
-          <Link className="btn" to={ROUTE_PATHS.studio.projects}>
+          <OolaButton variant="outline" onClick={() => navigate(ROUTE_PATHS.studio.projects)}>
             Cancel
-          </Link>
-
-          <button
-            className="btn btn-primary"
-            type="button"
-            onClick={() => void saveAndContinue()}
-            disabled={saving}
-          >
+          </OolaButton>
+          <OolaButton loading={saving} onClick={() => void saveAndContinue()}>
             {saving ? "Saving…" : "Continue to Page Design →"}
-          </button>
+          </OolaButton>
         </div>
       </div>
 
-      {error && (
-        <div className="project-alert" role="alert">
-          {error}
-        </div>
-      )}
+      {error && <OolaAlert variant="error">{error}</OolaAlert>}
 
       <div className="shell-customizer-grid">
-        <aside className="panel shell-library">
-          <h2>Template Collections</h2>
-          <p className="muted small">
-            Choose a starting application shell.
-          </p>
-
+        <OolaCard className="shell-library" title="Template Collections" description="Choose a starting application shell." padding="md">
           {templates.map((template) => (
-            <button
+            <OolaButton
               type="button"
               key={template.id}
-              className={`shell-template-choice ${
-                selectedId === template.id ? "selected" : ""
-              }`}
+              variant={selectedId === template.id ? "secondary" : "outline"}
+              className={`shell-template-choice ${selectedId === template.id ? "selected" : ""}`}
               onClick={() => chooseTemplate(template)}
             >
-              <ShellThumbnail regions={template.regions} />
+              <TemplateLayoutPreview regions={template.regions} size="compact" label={`${template.name} layout preview`} />
 
               <span>
                 <strong>{template.name}</strong>
@@ -237,11 +223,11 @@ export default function TemplateCustomizationPage() {
               </span>
 
               {selectedId === template.id && <b>✓</b>}
-            </button>
+            </OolaButton>
           ))}
-        </aside>
+      </OolaCard>
 
-        <section className="panel shell-preview-panel">
+        <OolaCard className="shell-preview-panel" padding="md">
           <div className="shell-preview-heading">
             <div>
               <h2>Live application preview</h2>
@@ -317,95 +303,63 @@ export default function TemplateCustomizationPage() {
               </div>
             )}
           </div>
-        </section>
+        </OolaCard>
 
-        <aside className="panel shell-settings">
+        <aside className="shell-settings">
           <h2>Customize Application Shell</h2>
-
-          <h3>Shell Components</h3>
+          <OolaCard className="shell-control-card shell-control-row-regions" title="Shell Components" padding="md">
 
           {(Object.keys(regionLabels) as TemplateRegion[]).map(
             (region) => (
-              <label className="shell-toggle" key={region}>
-                <span>{regionLabels[region]}</span>
-
-                <input
-                  type="checkbox"
-                  checked={regions.includes(region)}
-                  disabled={region === "content"}
-                  onChange={() => toggleRegion(region)}
-                />
-              </label>
+              <OolaCheckbox
+                key={region}
+                className="shell-toggle"
+                label={regionLabels[region]}
+                checked={regions.includes(region)}
+                disabled={region === "content"}
+                onChange={() => toggleRegion(region)}
+              />
             ),
           )}
 
-          <h3>Layout Options</h3>
-
+          </OolaCard>
+          <OolaCard className="shell-control-card shell-control-row-options" title="Layout Options" padding="md">
           <label className="field">
             <span>Sidebar mode</span>
-            <select
-              value={sidebarMode}
-              onChange={(event) => setSidebarMode(event.target.value)}
-            >
-              <option value="expanded">Expanded</option>
-              <option value="collapsed">Collapsed</option>
-              <option value="rail">Rail</option>
-            </select>
+            <OolaDropdown value={sidebarMode} onChange={(event) => setSidebarMode(event.target.value)} options={[
+              { value: "expanded", label: "Expanded" },
+              { value: "collapsed", label: "Collapsed" },
+              { value: "rail", label: "Rail" },
+            ]} />
           </label>
 
           <label className="field">
             <span>Container width</span>
-            <select
-              value={containerWidth}
-              onChange={(event) =>
-                setContainerWidth(event.target.value)
-              }
-            >
-              <option value="fluid">Fluid (Full Width)</option>
-              <option value="wide">Wide</option>
-              <option value="contained">Contained</option>
-            </select>
+            <OolaDropdown value={containerWidth} onChange={(event) => setContainerWidth(event.target.value)} options={[
+              { value: "fluid", label: "Fluid (Full Width)" },
+              { value: "wide", label: "Wide" },
+              { value: "contained", label: "Contained" },
+            ]} />
           </label>
 
           <label className="field">
             <span>Content padding</span>
-            <select
-              value={contentPadding}
-              onChange={(event) =>
-                setContentPadding(event.target.value)
-              }
-            >
-              <option value="16">Small (16 px)</option>
-              <option value="24">Medium (24 px)</option>
-              <option value="32">Large (32 px)</option>
-            </select>
+            <OolaDropdown value={contentPadding} onChange={(event) => setContentPadding(event.target.value)} options={[
+              { value: "16", label: "Small (16 px)" },
+              { value: "24", label: "Medium (24 px)" },
+              { value: "32", label: "Large (32 px)" },
+            ]} />
           </label>
 
-          <label className="shell-toggle">
-            <span>Show breadcrumbs</span>
-            <input
-              type="checkbox"
-              checked={showBreadcrumbs}
-              onChange={(event) =>
-                setShowBreadcrumbs(event.target.checked)
-              }
-            />
-          </label>
-
-          <label className="shell-toggle">
-            <span>Show page title area</span>
-            <input
-              type="checkbox"
-              checked={showPageTitle}
-              onChange={(event) =>
-                setShowPageTitle(event.target.checked)
-              }
-            />
-          </label>
+          </OolaCard>
+          <OolaCard className="shell-control-card shell-control-row-display" title="Display Options" padding="md">
+          <OolaCheckbox className="shell-toggle" label="Show breadcrumbs" checked={showBreadcrumbs} onChange={(event) => setShowBreadcrumbs(event.target.checked)} />
+          <OolaCheckbox className="shell-toggle" label="Show page title area" checked={showPageTitle} onChange={(event) => setShowPageTitle(event.target.checked)} />
 
           <div className="shell-settings-note">
             ⓘ These settings can be changed later.
           </div>
+          </OolaCard>
         </aside>
       </div>
 
@@ -414,31 +368,12 @@ export default function TemplateCustomizationPage() {
           ← Back to projects
         </Link>
 
-        <button
-          className="btn btn-primary"
-          type="button"
-          onClick={() => void saveAndContinue()}
-          disabled={saving}
-        >
+        <OolaButton loading={saving} onClick={() => void saveAndContinue()}>
           {saving ? "Saving…" : "Continue to Page Design →"}
-        </button>
+        </OolaButton>
       </div>
     </div>
   );
 }
 
-function ShellThumbnail({ regions }: { regions: TemplateRegion[] }) {
-  return (
-    <div className="shell-thumbnail">
-      {regions.includes("header") && <i className="top" />}
 
-      <div>
-        {regions.includes("left_sidebar") && <i className="left" />}
-        <i className="center" />
-        {regions.includes("right_sidebar") && <i className="right" />}
-      </div>
-
-      {regions.includes("footer") && <i className="bottom" />}
-    </div>
-  );
-}

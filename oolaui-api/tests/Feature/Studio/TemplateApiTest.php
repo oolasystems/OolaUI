@@ -69,4 +69,33 @@ class TemplateApiTest extends TestCase
 
         $this->assertDatabaseCount('studio_templates', 2);
     }
+    public function test_user_cannot_modify_or_delete_another_users_custom_template(): void
+    {
+        $owner = IdentityUser::factory()->create();
+        $other = IdentityUser::factory()->create();
+        $template = Template::create([
+            'name' => 'Private template', 'slug' => 'private-template', 'category' => 'Web application',
+            'layout' => ['regions' => ['content']], 'created_by' => $owner->id,
+        ]);
+
+        $this->actingAs($other)->putJson("/api/v1/templates/{$template->id}", [
+            'name' => 'Changed', 'slug' => 'changed', 'category' => 'Web application', 'regions' => ['content'],
+        ])->assertNotFound();
+        $this->deleteJson("/api/v1/templates/{$template->id}")->assertNotFound();
+        $this->assertDatabaseHas('studio_templates', ['id' => $template->id, 'name' => 'Private template']);
+    }
+
+    public function test_user_cannot_modify_builtin_template(): void
+    {
+        $user = IdentityUser::factory()->create();
+        $template = Template::create([
+            'name' => 'Built in', 'slug' => 'built-in', 'category' => 'Web application',
+            'layout' => ['regions' => ['content']], 'is_system' => true,
+        ]);
+        $this->actingAs($user)->putJson("/api/v1/templates/{$template->id}", [
+            'name' => 'Changed', 'slug' => 'changed', 'category' => 'Web application', 'regions' => ['content'],
+        ])->assertForbidden();
+        $this->deleteJson("/api/v1/templates/{$template->id}")->assertForbidden();
+    }
+
 }

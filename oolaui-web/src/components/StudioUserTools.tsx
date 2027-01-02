@@ -603,3 +603,8 @@ export function StudioUserTools({
     </div>
   );
 }
+
+/** Reusable authenticated profile/account menu for application headers. */
+export function ProfileMenu() {
+  return <StudioUserTools showAppearance={false} />;
+}

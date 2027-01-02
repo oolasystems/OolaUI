@@ -9,10 +9,13 @@ import DesignTokensPage from '../modules/studio/pages/design-tokens/DesignTokens
 import TemplatesPage from '../modules/studio/pages/templates/TemplatesPage';
 import PageDesignerPage from '../modules/studio/pages/pages/PageDesignerPage';
 import ProjectsPage from '../modules/studio/pages/projects/ProjectsPage';
+import ProjectWorkspacePage from '../modules/studio/pages/projects/ProjectWorkspacePage';
 import ProjectWizardPage from '../modules/studio/pages/projects/ProjectWizardPage';
 import TemplateCustomizationPage from '../modules/studio/pages/projects/TemplateCustomizationPage';
 import ProjectPlannerPage from '../modules/studio/pages/projects/ProjectPlannerPage';
 import ApplicationShellLibraryPage from '../modules/studio/pages/admin/ApplicationShellLibraryPage';
+import PlatformAccessPage from '../modules/studio/pages/admin/PlatformAccessPage';
+import ControlsLibraryPage from '../modules/studio/pages/ControlsLibraryPage';
 
 export default function AppRoutes() {
   return (
@@ -29,6 +32,7 @@ export default function AppRoutes() {
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="planner" element={<ProjectPlannerPage />} />
         <Route path="projects/create" element={<ProjectWizardPage />} />
+        <Route path="projects/:projectId" element={<ProjectWorkspacePage />} />
         <Route path="projects/:projectId/edit" element={<ProjectWizardPage />} />
         <Route path="projects/:projectId/template" element={<TemplateCustomizationPage />} />
         <Route path="projects/:projectId/design" element={<PageDesignerPage />} />
@@ -38,7 +42,9 @@ export default function AppRoutes() {
           element={<Navigate to={ROUTE_PATHS.studio.tokens} replace />}
         />
         <Route path="templates" element={<TemplatesPage />} />
+        <Route path="components" element={<ControlsLibraryPage />} />
         <Route path="admin/shell-library" element={<ApplicationShellLibraryPage />} />
+        <Route path="admin/access" element={<PlatformAccessPage />} />
         <Route path="pages" element={<PageDesignerPage />} />
         <Route path="pages/create" element={<PageDesignerPage />} />
         <Route path="pages/:pageId" element={<PageDesignerPage />} />

@@ -6,9 +6,10 @@ return [
     'allowed_methods' => ['*'],
 
     'allowed_origins' => [
+        'https://oolaui.oolasystems.com',
         'http://localhost:5173',
         'http://127.0.0.1:5173',
-        'https://oolaui.oolasystems.com',
+        // Retain any other existing trusted frontend origins.
     ],
 
     'allowed_origins_patterns' => [],

@@ -15,13 +15,19 @@ class TemplateController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $query = Template::query()->where('is_active', true)->orderByDesc('is_system')->orderBy('name');
+        $query = Template::query()->where('is_active', true)
+            ->where(fn ($q) => $q->where('is_system', true)->orWhere('created_by', $request->user()->id))
+            ->orderByDesc('is_system')->orderBy('name');
         if ($request->filled('category')) $query->where('category', $request->string('category')->toString());
         if ($request->filled('q')) $query->where(fn ($q) => $q->where('name', 'like', '%'.$request->string('q')->toString().'%')->orWhere('description', 'like', '%'.$request->string('q')->toString().'%'));
         return response()->json(['data' => $query->get(), 'meta' => ['categories' => Template::where('is_active', true)->distinct()->orderBy('category')->pluck('category')]]);
     }
 
-    public function show(Template $template): JsonResponse { return response()->json(['data' => $template]); }
+    public function show(Template $template, Request $request): JsonResponse
+    {
+        $this->authorizeTemplate($request, $template);
+        return response()->json(['data' => $template]);
+    }
 
     public function store(Request $request): JsonResponse
     {
@@ -44,6 +50,7 @@ class TemplateController extends Controller
 
     public function update(Request $request, Template $template): JsonResponse
     {
+        $this->authorizeTemplate($request, $template, true);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'], 'slug' => ['required', 'alpha_dash', 'max:140', Rule::unique('studio_templates', 'slug')->ignore($template->id)],
             'description' => ['nullable', 'string', 'max:1500'], 'category' => ['required', 'string', 'max:60'],
@@ -59,15 +66,22 @@ class TemplateController extends Controller
 
     public function duplicate(Template $template, Request $request): JsonResponse
     {
+        $this->authorizeTemplate($request, $template);
         $copy = $template->replicate(); $copy->name = $template->name.' Copy';
         $copy->slug = Str::slug($template->slug.'-copy-'.now()->format('His')); $copy->is_system = false;
         $copy->created_by = $request->user()->id; $copy->save();
         return response()->json(['message' => 'Template duplicated.', 'data' => $copy], 201);
     }
 
-    public function destroy(Template $template): JsonResponse
+    public function destroy(Template $template, Request $request): JsonResponse
     {
-        abort_if($template->is_system, 403, 'Built-in templates cannot be deleted.');
+        $this->authorizeTemplate($request, $template, true);
         $template->delete(); return response()->json(['message' => 'Template deleted.']);
+    }
+
+    private function authorizeTemplate(Request $request, Template $template, bool $mustOwn = false): void
+    {
+        abort_unless($template->is_system || (int) $template->created_by === (int) $request->user()->id, 404);
+        abort_if($mustOwn && $template->is_system, 403, 'Built-in templates cannot be modified.');
     }
 }

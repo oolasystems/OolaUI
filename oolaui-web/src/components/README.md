@@ -15,3 +15,17 @@ do not replace existing page controls globally. The source package does not incl
 CSS, so style integration should use Oola UI design tokens and be verified per component before
 adoption. PWA helper components are intentionally excluded from the barrel because they require
 application-specific PWA dependencies.
+
+
+## Application chrome controls
+
+The built-in library also exports the shared application chrome controls:
+
+- `Brand`: responsive Oola brand lockup with automatic, light and dark variants.
+- `AppearanceSettings`: theme mode and accent-colour panel.
+- `ProfileMenu`: authenticated profile, password, photo and sign-out menu.
+- `StudioUserTools`: combined appearance and profile controls for compact headers.
+
+`AppearanceSettings`, `ProfileMenu` and `StudioUserTools` require the host application's
+`ThemeProvider` and/or `AuthProvider` context. They are platform-integrated controls,
+not standalone stateless primitives.

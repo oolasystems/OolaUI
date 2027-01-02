@@ -65,3 +65,7 @@ export * from "./controls/date-time/oola-datetime-local";
 export * from "./chrome/Brand";
 export * from "./custom/component-contract";
 export * from "./custom/component-registry";
+
+// Application chrome controls (require the application ThemeProvider/AuthProvider).
+export * from "./StudioUserTools";
+export { default as AppearanceSettings } from "../shared/layout/ThemeSettingsPanel";

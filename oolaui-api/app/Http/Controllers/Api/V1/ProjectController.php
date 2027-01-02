@@ -14,8 +14,15 @@ class ProjectController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $projects = Project::query()->where('user_id', $request->user()->id)
-            ->with('template')->latest('updated_at')->paginate(12);
+        $query = Project::query()->where('user_id', $request->user()->id)->with(['template', 'applicationShell']);
+        if ($request->filled('q')) {
+            $term = $request->string('q')->toString();
+            $query->where(fn ($builder) => $builder->where('name', 'like', "%{$term}%")->orWhere('description', 'like', "%{$term}%")->orWhere('framework', 'like', "%{$term}%"));
+        }
+        if ($request->filled('status') && in_array($request->string('status')->toString(), ['active', 'archived'], true)) {
+            $query->where('status', $request->string('status')->toString());
+        }
+        $projects = $query->latest('updated_at')->paginate(12)->withQueryString();
 
         return response()->json($projects);
     }
@@ -39,7 +46,11 @@ class ProjectController extends Controller
             'shell_layout.show_breadcrumbs' => ['nullable', 'boolean'],
             'shell_layout.show_page_title' => ['nullable', 'boolean'],
             'template_id' => ['nullable', 'integer', 'exists:studio_templates,id'],
+            'application_shell_id' => ['nullable', 'integer', 'exists:studio_application_shells,id'],
         ]);
+
+        $this->assertTemplateAccess($request, $data['template_id'] ?? null);
+        $this->assertShellAccess($request, $data['application_shell_id'] ?? null);
 
         $userId = $request->user()->id;
         $baseSlug = Str::slug($data['name']) ?: 'project';
@@ -55,6 +66,7 @@ class ProjectController extends Controller
         $project = Project::create([
             'user_id' => $userId,
             'template_id' => $data['template_id'] ?? null,
+            'application_shell_id' => $data['application_shell_id'] ?? null,
             'name' => $data['name'],
             'slug' => $slug,
             'description' => $data['description'] ?? null,
@@ -67,13 +79,13 @@ class ProjectController extends Controller
             'status' => 'active',
         ]);
 
-        return response()->json(['message' => 'Project workspace created.', 'data' => $project->load('template')], 201);
+        return response()->json(['message' => 'Project workspace created.', 'data' => $project->load(['template', 'applicationShell'])], 201);
     }
 
     public function show(Request $request, Project $project): JsonResponse
     {
         $this->authorizeProject($request, $project);
-        return response()->json(['data' => $project->load('template')]);
+        return response()->json(['data' => $project->load(['template', 'applicationShell'])]);
     }
 
     public function update(Request $request, Project $project): JsonResponse
@@ -96,7 +108,11 @@ class ProjectController extends Controller
             'shell_layout.show_breadcrumbs' => ['nullable', 'boolean'],
             'shell_layout.show_page_title' => ['nullable', 'boolean'],
             'template_id' => ['nullable', 'integer', 'exists:studio_templates,id'],
+            'status' => ['sometimes', Rule::in(['active', 'archived'])],
+            'application_shell_id' => ['nullable', 'integer', 'exists:studio_application_shells,id'],
         ]);
+        $this->assertTemplateAccess($request, array_key_exists('template_id', $data) ? $data['template_id'] : $project->template_id);
+        $this->assertShellAccess($request, array_key_exists('application_shell_id', $data) ? $data['application_shell_id'] : $project->application_shell_id);
         if (isset($data['name']) && $data['name'] !== $project->name) {
             $baseSlug = Str::slug($data['name']) ?: 'project';
             $slug = $baseSlug; $suffix = 2;
@@ -104,7 +120,7 @@ class ProjectController extends Controller
             $data['slug'] = $slug;
         }
         $project->update($data);
-        return response()->json(['message' => 'Project updated.', 'data' => $project->fresh('template')]);
+        return response()->json(['message' => 'Project updated.', 'data' => $project->fresh(['template', 'applicationShell'])]);
     }
 
     public function destroy(Request $request, Project $project): JsonResponse
@@ -112,6 +128,20 @@ class ProjectController extends Controller
         $this->authorizeProject($request, $project);
         $project->delete();
         return response()->json(['message' => 'Project deleted.']);
+    }
+
+    private function assertTemplateAccess(Request $request, ?int $templateId): void
+    {
+        if ($templateId === null) return;
+        $template = \App\Models\Studio\Template::query()->findOrFail($templateId);
+        abort_unless($template->is_system || (int) $template->created_by === (int) $request->user()->id, 422, 'The selected template is not available to this account.');
+    }
+
+    private function assertShellAccess(Request $request, ?int $shellId): void
+    {
+        if ($shellId === null) return;
+        $shell = \App\Models\Studio\ApplicationShell::query()->findOrFail($shellId);
+        abort_unless($shell->is_system || (int) $shell->created_by === (int) $request->user()->id, 422, 'The selected application shell is not available to this account.');
     }
 
     private function authorizeProject(Request $request, Project $project): void

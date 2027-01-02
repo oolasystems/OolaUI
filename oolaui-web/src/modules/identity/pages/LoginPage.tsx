@@ -61,7 +61,7 @@ export default function LoginPage() {
   return (
     <main className="login-screen">
       <section className="login-card">
-        <Brand />
+        <Brand className="brand-auth" size={48} />
         <h1>Welcome back</h1>
         <p className="muted">
           Sign in to continue working on your projects, pages and design systems.

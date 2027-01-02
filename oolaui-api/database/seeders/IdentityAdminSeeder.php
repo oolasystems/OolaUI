@@ -36,6 +36,11 @@ class IdentityAdminSeeder extends Seeder
             ]
         );
 
+        $adminRole = \App\Models\Identity\IdentityRole::query()->where('name', 'platform-admin')->first();
+        if ($adminRole && ! $user->assignedRoles()->whereKey($adminRole->getKey())->exists()) {
+            $user->assignedRoles()->attach($adminRole->getKey());
+        }
+
         if ($user->wasRecentlyCreated) {
             $this->command?->info("Initial Studio administrator created: {$email}");
         } else {
